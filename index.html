@@ -118,6 +118,8 @@ li{padding:2px 0}
 .recipe-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
 .pill{display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:99px;background:#f2df9b;border:1px solid #765000;color:#000;font:600 .8rem system-ui,sans-serif}
 .footer{margin:17px 4px 0;text-align:center;color:#3f281b;font: .8rem system-ui,sans-serif}
+.skip-link{position:fixed;top:8px;left:8px;z-index:100;padding:10px 16px;background:#fffaf0;color:#000;border:2px solid #000;border-radius:5px;font:700 1rem/1.4 system-ui,sans-serif;text-decoration:none;transform:translateY(-150%);}
+.skip-link:focus{transform:translateY(0);outline:3px solid #f2df9b;outline-offset:3px;}
 [hidden]{display:none!important}
 @media(max-width:720px){
  body{padding-top:82px}
@@ -143,6 +145,9 @@ li{padding:2px 0}
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">
+    Skip to main content
+  </a>
 <div class="decor" aria-hidden="true">
  <svg class="leaf leaf-a" viewBox="0 0 48 48"><path d="M24 43C7 32 8 13 24 4c16 9 17 28 0 39Z"/><path d="M24 43 24 8M24 25l-9-8m9 18 10-12"/></svg>
  <svg class="leaf leaf-b" viewBox="0 0 48 48"><path d="M24 43C7 32 8 13 24 4c16 9 17 28 0 39Z"/><path d="M24 43 24 8M24 25l-9-8m9 18 10-12"/></svg>
@@ -163,28 +168,44 @@ li{padding:2px 0}
  <svg class="leaf leaf-h" viewBox="0 0 48 48"><path d="M24 43C7 32 8 13 24 4c16 9 17 28 0 39Z"/><path d="M24 43 24 8M24 25l-9-8m9 18 10-12"/></svg>
 </div>
 <header class="site-header">
- <div class="brand"><span class="emoji" role="img" aria-label="Turkey">🦃</span><span>Don't Be A Turkey</span><span class="emoji" role="img" aria-label="Roast turkey">🍗</span></div>
- <p class="tagline">Everyone eats. Everyone has a good time</p>
+ <div class="brand"><span class="emoji" role="img" aria-label="Turkey">🦃🍗🦃</span><span>Don't Be A Turkey</span><span class="emoji" role="img" aria-label="Roast turkey">🍗🦃🍗</span></div>
+ <p class="tagline">One Cook, One Kitchen, One Morning: Grand Feast</p>
 </header>
 <div class="shell">
  <div class="layout">
   <nav aria-label="Thanksgiving planner sections">
    <p class="nav-heading">The feast planner</p>
    <div class="nav-groups">
-    <details class="nav-group">
+   <details class="nav-group">
      <summary>🧺 Planning</summary>
      <div class="nav-links">
-      <a href="#mission-statement" data-page="mission-statement"><span class="nav-icon" aria-hidden="true">📜</span>Mission Statement</a>
+       <a href="#mission-statement" data-page="mission-statement">
+         <span class="nav-icon" aria-hidden="true">🧭</span>
+         Mission Statement
+       </a>
+       <a href="#workflow-timeline" data-page="workflow-timeline">
+         <span class="nav-icon" aria-hidden="true">📈</span>
+        Workflow Timeline
+       </a>
      </div>
     </details>
     <details class="nav-group">
-     <summary>🍂 Recipes</summary>
+     <summary>🗒️ Recipes</summary>
      <div class="nav-links">
       <a href="#turkey" data-page="turkey">
        <span class="nav-icon" aria-hidden="true">🦃</span>Roast Turkey & Stock
       </a>
+      <a href="#veggie-tray" data-page="veggie-tray">
+       <span class="nav-icon" aria-hidden="true">🌿</span>Vegetables and Dip
+      </a>
+      <a href="#turkey-skin-bacon" data-page="turkey-skin-bacon">
+       <span class="nav-icon" aria-hidden="true">🥓</span>Turkey "Bacon"
+      </a> 
       <a href="#mashed-potatoes" data-page="mashed-potatoes">
        <span class="nav-icon" aria-hidden="true">🥔</span>Mashed Potatoes
+      </a>
+      <a href="#mac-n-cheese" data-page="mac-n-cheese">
+       <span class="nav-icon" aria-hidden="true">🧀</span>Macaroni & Cheese
       </a>
      </div>
     </details>
@@ -201,7 +222,7 @@ li{padding:2px 0}
     </div>
    </article>
    <noscript><p class="callout">Enable JavaScript to view the Thanksgiving planner.</p></noscript>
-   <p class="footer">Made for cozy kitchens, full plates, and second helpings. 🍂</p>
+   <p class="footer">🍂 Everyone eats. Everyone has a good time 🍂</p>
   </main>
  </div>
 </div>
@@ -270,6 +291,259 @@ li{padding:2px 0}
 <p>It is the 21st century folks. We have learned too  much about how food works. We have scholarly research showing that turkey can be significantly juicier when cooked from frozen. Suddenly, a one-day turkey can be better than one that's been brined.</p>
 <p>We build fact upon fact, technique upon technique, and recipe upon recipe. Go view the master workflow and you'll see it all.</p>
 <p>One cook. One morning. One standard kitchen. Great food.</p>`
+  },
+
+
+  "workflow-timeline": {
+    title: "Workflow Timeline",
+    eyebrow: "Thanksgiving Day planning",
+    intro: "The Thanksgiving Day cooking schedule. Use this timeline to coordinate the core dishes, oven time, and stovetop work.",
+
+    html: `
+    <section aria-label="Thanksgiving Day workflow timeline">
+
+      <h2>Thanksgiving Day Workflow Timeline</h2>
+
+      <div style="
+        width:100%;
+        overflow-x:auto;
+        border:1px solid #777;
+        background:#fff;
+        margin:12px 0;
+      " tabindex="0" role="region"
+        aria-label="Scrollable Thanksgiving workflow timeline">
+
+      <table style="
+        width:100%;
+        min-width:850px;
+        border-collapse:collapse;
+        table-layout:fixed;
+        font:12px/1.3 Arial,sans-serif;
+        color:#111;
+      ">
+
+        <caption style="
+          padding:8px;
+          font-size:1px;
+          color:#fff;
+        ">Thanksgiving Day cooking schedule from 9:30 AM to 1:00 PM</caption>
+
+        <colgroup>
+          <col style="width:128px">
+          <col span="8">
+        </colgroup>
+
+        <thead>
+          <tr style="background:#e5e5e5">
+            <th scope="col" style="text-align:right;padding:6px">Start Time:</th>
+            <th scope="col">9:30 AM</th>
+            <th scope="col">10:00 AM</th>
+            <th scope="col">10:30 AM</th>
+            <th scope="col">11:00 AM</th>
+            <th scope="col">11:30 AM</th>
+            <th scope="col">12:00 PM</th>
+            <th scope="col">12:30 PM</th>
+            <th scope="col">1:00 PM</th>
+          </tr>
+        </thead>
+
+          <tbody>
+
+            <tr>
+              <th scope="row" style="background:#ed7900;color:white;padding:5px">
+                Stove/Burners
+              </th>
+              <td colspan="7" aria-label="Stove and burner activity across the morning"
+                style="padding:4px;border:1px solid #999">
+                <div style="height:14px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                  <span style="position:absolute;left:6.5%;width:93.5%;top:5px;height:5px;background:#e87500"></span>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row" style="background:#ed1717;color:white;padding:5px">Oven</th>
+              <td colspan="7" aria-label="Oven activity: early window, long middle window, and final window"
+                style="padding:4px;border:1px solid #999">
+                <div style="height:14px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                  <span style="position:absolute;left:0;width:12.6%;top:4px;height:6px;background:#efa0ad"></span>
+                  <span style="position:absolute;left:13%;width:76%;top:4px;height:6px;background:#e51c2a"></span>
+                  <span style="position:absolute;left:89%;width:11%;top:4px;height:6px;background:#efa0ad"></span>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row" style="background:#efb000;color:white;padding:5px">
+                <strong>Stuffing</strong>
+              </th>
+              <td colspan="7" aria-label="Stuffing preparation and cooking windows"
+                style="padding:4px;border:1px solid #999">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                  <span style="position:absolute;left:49%;width:6%;top:1px;height:16px;background:#e6a900;border:1px solid #777;border-radius:4px"></span>
+                  <span style="position:absolute;left:70%;width:6.5%;top:6px;height:6px;background:#e51c2a"></span>
+                  <span style="position:absolute;left:76.5%;width:1%;top:1px;height:16px;background:#e6a900;border:1px solid #777"></span>
+                  <span style="position:absolute;left:89%;width:11%;top:6px;height:6px;background:#efa0ad"></span>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row" style="background:#e8b06e;color:white;padding:5px">Rolls</th>
+              <td colspan="7" aria-label="Roll preparation and baking window"
+                style="padding:4px;border:1px solid #999">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                  <span style="position:absolute;left:72%;width:4.5%;top:1px;height:16px;background:#f3b36f;border:1px solid #888;border-radius:4px"></span>
+                  <span style="position:absolute;left:80.5%;width:8.5%;top:6px;height:6px;background:#e51c2a"></span>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row" style="background:#a8790a;color:white;padding:5px">
+                <strong>Turkey</strong>
+              </th>
+              <td colspan="7" aria-label="Turkey preparation and cooking milestones"
+                style="padding:4px;border:1px solid #999">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                  <span style="position:absolute;left:2.5%;width:4.1%;top:1px;height:16px;background:#a8790a;border:1px solid #777;border-radius:4px"></span>
+                  <span style="position:absolute;left:13%;width:2.1%;top:1px;height:16px;background:#a8790a;border:1px solid #777;border-radius:4px"></span>
+                  <span style="position:absolute;left:47%;width:2.1%;top:1px;height:16px;background:#a8790a;border:1px solid #777;border-radius:4px"></span>
+                  <span style="position:absolute;left:81%;width:2.1%;top:1px;height:16px;background:#a8790a;border:1px solid #777;border-radius:4px"></span>
+                  <span style="position:absolute;left:89%;width:11%;top:6px;height:6px;background:#efa0ad"></span>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row" style="background:#d78b9e;color:white;padding:5px">Cranberry Sauce</th>
+              <td colspan="7" aria-label="Cranberry sauce preparation and holding window"
+                style="padding:4px;border:1px solid #999">
+                <div style="height:14px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                  <span style="position:absolute;left:6.5%;width:6.3%;top:1px;height:12px;background:#e99aaa;border:1px solid #999;border-radius:3px"></span>
+                  <span style="position:absolute;left:13%;width:87%;top:5px;height:5px;background:#6f9bc7"></span>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row" style="background:#f4f0a1;color:#111;padding:5px">Mashed Potatoes</th>
+              <td colspan="7" aria-label="Mashed potato preparation windows and final holding time"
+                style="padding:4px;border:1px solid #999">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                  <span style="position:absolute;left:15%;width:4.2%;top:1px;height:16px;background:#f5f3a4;border:1px solid #999;border-radius:4px"></span>
+                  <span style="position:absolute;left:30.8%;width:4.2%;top:1px;height:16px;background:#f5f3a4;border:1px solid #999;border-radius:4px"></span>
+                  <span style="position:absolute;left:89%;width:11%;top:6px;height:6px;background:#e6a15d"></span>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row" style="background:#72a58a;color:white;padding:5px">Simple Side¹</th>
+              <td colspan="7" aria-label="First optional side dish preparation and cooking windows"
+                style="padding:4px;border:1px solid #999">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                  <span style="position:absolute;left:19.2%;width:4.2%;top:1px;height:16px;background:#9fc9b0;border:1px solid #888;border-radius:4px"></span>
+                  <span style="position:absolute;left:49.5%;width:13.8%;top:6px;height:6px;background:#e51c2a"></span>
+                  <span style="position:absolute;left:59.8%;width:1.2%;top:1px;height:16px;background:#9fc9b0;border:1px solid #888"></span>
+                  <span style="position:absolute;left:89%;width:11%;top:6px;height:6px;background:#e6a15d"></span>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row" style="background:#9294b5;color:white;padding:5px">Simple Side²</th>
+              <td colspan="7" aria-label="Second optional side dish preparation and cooking windows"
+                style="padding:4px;border:1px solid #999">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                  <span style="position:absolute;left:23.5%;width:4.3%;top:1px;height:16px;background:#aeb0cf;border:1px solid #888;border-radius:4px"></span>
+                  <span style="position:absolute;left:49.5%;width:18.7%;top:6px;height:6px;background:#e51c2a"></span>
+                  <span style="position:absolute;left:63%;width:1.2%;top:1px;height:16px;background:#aeb0cf;border:1px solid #888"></span>
+                  <span style="position:absolute;left:89%;width:11%;top:6px;height:6px;background:#e6a15d"></span>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row" style="background:#a95600;color:white;padding:5px">Turkey Skin</th>
+              <td colspan="7" aria-label="Turkey skin preparation and cooking windows"
+                style="padding:4px;border:1px solid #999">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                  <span style="position:absolute;left:64%;width:2.2%;top:1px;height:16px;background:#a95600;border:1px solid #777;border-radius:4px"></span>
+                  <span style="position:absolute;left:70%;width:2.4%;top:6px;height:6px;background:#e51c2a"></span>
+                  <span style="position:absolute;left:89%;width:11%;top:6px;height:6px;background:#efa0ad"></span>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row" style="background:#244b68;color:white;padding:5px">
+                <strong>Stock</strong>
+              </th>
+              <td colspan="7" aria-label="Stock preparation and simmering window"
+                style="padding:4px;border:1px solid #999">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                  <span style="position:absolute;left:46.7%;width:2.5%;top:1px;height:16px;background:#315c7c;border:1px solid #777;border-radius:4px"></span>
+                  <span style="position:absolute;left:49.2%;width:31.5%;top:6px;height:6px;background:#e87500"></span>
+                  <span style="position:absolute;left:89%;width:11%;top:6px;height:6px;background:#e6a15d"></span>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row" style="background:#f4ef9a;color:#111;padding:5px">Corn on the Cob</th>
+              <td colspan="7" aria-label="Corn preparation and cooking window"
+                style="padding:4px;border:1px solid #999">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                  <span style="position:absolute;left:76.5%;width:4.2%;top:1px;height:16px;background:#f5f36a;border:1px solid #999;border-radius:4px"></span>
+                  <span style="position:absolute;left:80.7%;width:8.3%;top:6px;height:6px;background:#e6a15d"></span>
+                  <span style="position:absolute;left:89%;width:11%;top:6px;height:6px;background:#e6a15d"></span>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row" style="background:#e94b0a;color:white;padding:5px">
+                <strong>Gravy</strong>
+              </th>
+              <td colspan="7" aria-label="Gravy preparation and finishing window"
+                style="padding:4px;border:1px solid #999">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                  <span style="position:absolute;left:80.7%;width:4.5%;top:1px;height:16px;background:#ed4b0a;border:1px solid #777;border-radius:4px"></span>
+                  <span style="position:absolute;left:85.2%;width:14.8%;top:6px;height:6px;background:#e87500"></span>
+                </div>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <div style="
+        margin-top:12px;
+        padding:10px 12px;
+        background:#fffdf7;
+        border-left:4px solid #8a3300;
+        font: .88rem/1.5 system-ui,sans-serif;
+      ">
+        <p style="margin:0 0 5px">
+          <strong>Core Foods</strong> – Key to this workflow.
+          Don’t outsource, Don’t Substitute.
+        </p>
+        <ol style="margin:4px 0 0;padding-left:22px">
+          <li>
+            Timing is for <strong>Green Bean Casserole</strong>.
+            Optional; feel free to substitute or outsource.
+          </li>
+          <li>
+            Timing is for <strong>Sweet Potato Casserole</strong>.
+            Optional; feel free to substitute or outsource.
+          </li>
+        </ol>
+      </div>
+
+    </section>
+    `
   },
 
      "turkey":{
@@ -441,6 +715,295 @@ li{padding:2px 0}
    </section>`
   },
 
+  "veggie-tray":{
+  title:"Vegetable Tray with Thanksgiving Hummus",
+  eyebrow:"A creamy, savory, hummus-inspired autumn vegetable dip",
+  intro:"This simple, hummus-inspired dip uses cranberry (borlotti) beans instead of chickpeas, with gently fried garlic and rosemary-infused olive oil providing its distinctive flavor. The beans are simmered until tender, then blended with lemon juice and the aromatic oil into a smooth, creamy dip. It's naturally vegan, gluten-free, and free of dairy, eggs, nuts, and sesame, making it a lovely accompaniment to a Thanksgiving vegetable tray.",
+  html:renderRecipeIndexCard({
+    title:"Cranberry Bean Dip with Garlic & Rosemary Oil",
+    servings:"4–6",
+    prepTime:"5 minutes",
+    cookTime:"15 minutes",
+    equipment:[
+      "Blender or food processor",
+      "Small skillet or saucepan",
+      "Medium saucepan",
+      "Fine-mesh sieve (optional)",
+      "Cutting board",
+      "Chef's knife",
+      "Measuring spoons",
+      "Spatula"
+    ],
+    ingredients:[
+      "1 can (15–15.5 oz) cranberry beans (borlotti beans)",
+      "3 tbsp extra virgin olive oil",
+      "5–6 medium cloves garlic, peeled and thinly sliced",
+      "1 substantial sprig fresh rosemary (approximately 4 inches)",
+      "1 tbsp fresh lemon juice",
+      "¼ tsp salt, plus more to taste",
+      "Freshly ground black pepper, to taste",
+      "1–3 tbsp cold water or reserved bean cooking liquid, as needed"
+    ],
+    quickInstructions:[
+      "Open the can of beans. Optionally strain through a fine-mesh sieve and reserve the canned liquid for another use.",
+      "Transfer beans to a medium saucepan, cover with fresh water, and simmer for 10–15 minutes, until very tender. Drain well.",
+      "Combine olive oil and sliced garlic in a small skillet. Gently fry over low to medium-low heat for 4–6 minutes, until very soft, fragrant, and lightly browned.",
+      "Remove the skillet from the heat. Add the whole rosemary sprig and allow it to steep in the cooling oil for approximately 10 minutes. Remove the rosemary.",
+      "Blend the warm beans with the softened garlic, infused oil, lemon juice, salt, and black pepper until smooth.",
+      "Add cold water or reserved bean cooking liquid a tablespoon at a time, blending until the desired consistency is reached.",
+      "Taste and adjust seasoning. Transfer to a serving bowl and garnish with reserved garlic-rosemary oil and freshly cracked black pepper."
+    ]
+  }) + `
+
+  <section class="recipe-details" aria-label="Full recipe and additional notes">
+    <div class="eyebrow">The full recipe</div>
+    <h2>About this recipe</h2>
+
+    <p>This dip takes inspiration from traditional hummus but uses cranberry beans (borlotti beans) for a nuttier, earthier flavor. Unlike many traditional hummus recipes, it contains no tahini. Instead, gently fried garlic and rosemary-infused olive oil provide richness and depth.</p>
+
+    <p>The garlic is cooked until very soft and lightly browned, developing a mellow, sweet, savory flavor. Fresh rosemary is added only after the oil is removed from the heat, allowing its aromatic oils to infuse gently as the oil cools.</p>
+
+    <p>The result is a creamy, savory dip with a distinctly autumnal character that pairs particularly well with carrots, celery, and other fresh vegetables.</p>
+
+    <hr class="rule">
+    <h2>Detailed instructions</h2>
+
+    <h3>1. Prepare the beans</h3>
+    <p>Optionally strain the canned beans through a fine-mesh sieve, reserving the canned liquid for another use.</p>
+    <p>Transfer the beans to a medium saucepan and cover with fresh water. Bring to a gentle simmer and cook for 10–15 minutes, until very tender. Drain well.</p>
+
+    <h3>2. Prepare the garlic-rosemary oil</h3>
+    <p>Combine the olive oil and sliced garlic in a small skillet or saucepan. Heat over low to medium-low heat for approximately 4–6 minutes, stirring occasionally, until the garlic is very soft, fragrant, and lightly browned.</p>
+    <p>Remove the pan from the heat and add the whole rosemary sprig. Allow it to steep in the cooling oil for approximately 10 minutes.</p>
+    <p>Remove the rosemary sprig. Reserve a little infused oil for garnishing, if desired.</p>
+
+    <h3>3. Blend the dip</h3>
+    <p>Transfer the warm beans to a blender or food processor. Add the softened garlic, infused olive oil, lemon juice, salt, and black pepper.</p>
+    <p>Blend until smooth, scraping down the sides as necessary. Add cold water or reserved bean cooking liquid one tablespoon at a time until the desired consistency is reached.</p>
+
+    <h3>4. Adjust and serve</h3>
+    <p>Taste and adjust the seasoning. Add additional lemon juice for brightness, salt if needed, or a little more olive oil for richness.</p>
+    <p>Transfer to a shallow serving bowl. Finish with the reserved garlic-rosemary oil and freshly cracked black pepper. A few pieces of fried garlic can also be reserved for garnish.</p>
+    <p>Serve at room temperature with fresh carrots, celery, and other vegetables.</p>
+
+    <hr class="rule">
+    <h2>Tips for the Best Results</h2>
+
+    <ul>
+      <li><strong>Cook the beans until very tender:</strong> Canned beans have already been cooked, but an additional 10–15 minute simmer in fresh water can soften them further and make blending easier.</li>
+      <li><strong>Don't worry about salting the cooking water:</strong> A small amount of salt won't toughen the bean skins. Avoid introducing acidic ingredients until after the beans have softened.</li>
+      <li><strong>Cook the garlic gently:</strong> The goal is very soft garlic with a little golden-brown coloring. Avoid dark browning, which can introduce bitterness.</li>
+      <li><strong>Steep rather than fry the rosemary:</strong> Adding rosemary after removing the oil from the heat extracts its aroma without risking scorched or bitter herbs. Lightly bruise the sprig beforehand to encourage flavor extraction.</li>
+      <li><strong>Add the oil gradually:</strong> For an especially creamy result, blend the beans and garlic first, then slowly drizzle in the infused oil while blending.</li>
+      <li><strong>Use reserved bean liquid sparingly:</strong> It can help adjust consistency and contribute some body, but add it gradually to avoid making the dip too thin.</li>
+      <li><strong>Blend thoroughly:</strong> Cranberry bean skins can contribute some graininess. A powerful blender or food processor and sufficient blending time will help produce a smoother texture.</li>
+      <li><strong>Balance the acidity:</strong> Start with one tablespoon of lemon juice. Add a little more if the dip tastes too heavy or flat.</li>
+      <li><strong>Reserve some infused oil:</strong> A drizzle over the finished dip reinforces the garlic and rosemary aroma and makes an attractive presentation.</li>
+      <li><strong>Make ahead:</strong> The dip can be prepared a day ahead. Refrigerate in a sealed container and bring toward room temperature before serving.</li>
+    </ul>
+
+    <hr class="rule">
+    <h2>Ingredient Notes and Substitutions</h2>
+
+    <h3>Cranberry beans</h3>
+    <p>Cranberry beans, also known as borlotti or Roman beans, have a cream-colored appearance with reddish-brown markings before cooking. They offer a nuttier, earthier flavor than many common white beans and a naturally creamy texture.</p>
+    <p>Other beans can be substituted, but cranberry beans are preferred for their distinctive flavor.</p>
+
+    <h3>Garlic</h3>
+    <p>Five to six cloves provide a pronounced but mellow garlic flavor. The gentle frying process softens the sharpness of fresh garlic while developing sweetness and savory depth.</p>
+
+    <h3>Rosemary</h3>
+    <p>One substantial sprig provides a noticeable but restrained herbal character. Removing the rosemary after steeping keeps the dip smooth and avoids an overpowering or woody flavor.</p>
+
+    <h3>Olive oil</h3>
+    <p>Extra virgin olive oil provides both the base for the aromatic infusion and much of the dip's richness. Choose an oil with a pleasant flavor that isn't excessively bitter or peppery.</p>
+
+    <h3>Bean liquid</h3>
+    <p>The liquid from canned beans can be reserved for other cooking applications. It may also be used in place of some of the water when adjusting the dip's consistency.</p>
+
+    <hr class="rule">
+    <h2>Blender vs. Food Processor</h2>
+    <p>Either appliance works. A high-powered blender can produce an especially smooth consistency, while a food processor is often more forgiving when working with thicker mixtures.</p>
+    <p>When using a blender, start with the beans and garlic, then incorporate the oil gradually. Add liquid in small increments and use the tamper if available. Stop periodically to scrape down the sides.</p>
+    <p>Warm beans are generally easier to blend than cold beans. Avoid adding excessive liquid just to keep the blades moving.</p>
+
+    <hr class="rule">
+    <h2>Troubleshooting</h2>
+
+    <h3>If the dip is too thick</h3>
+    <p>Add cold water or reserved bean cooking liquid one tablespoon at a time, blending between additions.</p>
+
+    <h3>If the dip is grainy</h3>
+    <p>Continue blending. If necessary, add a little liquid to help the mixture circulate. Make sure the beans were simmered until very tender.</p>
+
+    <h3>If the dip tastes flat</h3>
+    <p>Add a little more salt or lemon juice. Beans and olive oil can mute flavors, so small seasoning adjustments can make a significant difference.</p>
+
+    <h3>If the garlic tastes bitter</h3>
+    <p>The garlic may have browned too deeply. Avoid cooking it beyond a light golden color, and remove the skillet from the heat before adding the rosemary.</p>
+
+    <h3>If the dip is too loose</h3>
+    <p>Blend in a few additional cooked beans if available, or refrigerate briefly to allow the mixture to firm up.</p>
+
+    <hr class="rule">
+    <h2>Storage and Make-Ahead</h2>
+    <p>Prepare the dip up to one day ahead and refrigerate in an airtight container. Allow it to sit at room temperature briefly before serving, then stir and adjust the consistency if needed.</p>
+    <p>Refrigerate leftovers promptly and use within 3–4 days. Do not leave the dip at room temperature for more than two hours.</p>
+
+    <div class="callout">
+      <strong>Serving suggestion:</strong> Serve in a shallow bowl with a generous drizzle of garlic-rosemary oil, a little cracked black pepper, and fresh carrot and celery sticks. Keep the presentation simple so the dip's natural color and aromatic oil remain the focus.
+    </div>
+  </section>`
+},
+   
+"turkey-skin-bacon":{
+  title:"Crispy Turkey Skin Bacon",
+  eyebrow:"A simple, savory, ultra-crispy alternative to traditional bacon",
+  intro:"Crispy turkey skin bacon transforms leftover cooked turkey skin or freshly removed raw turkey skin into a rich, crunchy topping. Seasoned simply with kosher salt and freshly ground black pepper, the skin is roasted until deeply browned and crisp. Break it into pieces and use it anywhere you would enjoy crispy bacon, from salads and soups to twice-baked potatoes. This is an especially useful way to make the most of leftover turkey after a holiday meal.",
+  html:renderRecipeIndexCard({
+    title:"Crispy Turkey Skin Bacon",
+    servings:"4",
+    prepTime:"5 minutes",
+    cookTime:"10–15 minutes",
+    equipment:[
+      "Rimmed sheet tray",
+      "Parchment paper (optional)",
+      "Oven",
+      "Paper towels (optional)",
+      "Tongs or spatula"
+    ],
+    ingredients:[
+      "Turkey skin (raw or already cooked)",
+      "Kosher salt, to taste",
+      "Freshly ground black pepper, to taste"
+    ],
+    quickInstructions:[
+      "Preheat the oven to 375°F (350°F convection).",
+      "Arrange the turkey skin in a single layer on a rimmed sheet tray, with the fat side facing down.",
+      "Season evenly with kosher salt and freshly ground black pepper.",
+      "Bake until well browned and crispy, approximately 5–10 minutes for already-cooked turkey skin. Raw turkey skin will require additional cooking time.",
+      "Watch carefully throughout cooking, as the skin can brown quickly and burn.",
+      "Remove from the oven and allow the skin to cool until comfortable to handle.",
+      "Crumble or break into pieces and serve as a crispy bacon-style topping."
+    ]
+  }) + `
+
+  <section class="recipe-details" aria-label="Full recipe and additional notes">
+    <div class="eyebrow">The full recipe</div>
+    <h2>About this recipe</h2>
+
+    <p>Crispy turkey skin bacon is a simple way to turn turkey skin into a crunchy, savory ingredient that can be used much like traditional bacon. It works equally well with leftover cooked turkey skin or freshly removed raw skin.</p>
+
+    <p>As the skin roasts, its remaining fat renders and the surface becomes browned and crisp. A little salt and freshly ground black pepper are all that is needed to bring out its naturally rich, savory flavor.</p>
+
+    <p>The finished pieces can be crumbled over salads, soups, baked potatoes, and other dishes that benefit from a crisp, bacon-like topping. It is particularly useful for making the most of leftover turkey after Thanksgiving or another roast turkey dinner.</p>
+
+    <hr class="rule">
+    <h2>Detailed instructions</h2>
+
+    <h3>1. Preheat the oven</h3>
+    <p>Preheat the oven to 375°F (350°F for a convection oven).</p>
+    <p>Line a rimmed sheet tray with parchment paper if desired. Parchment makes cleanup easier, particularly when working with skin that still contains a substantial amount of fat.</p>
+
+    <h3>2. Arrange and season the turkey skin</h3>
+    <p>Arrange the turkey skin in a single layer on the prepared sheet tray, placing it fat-side down.</p>
+    <p>Spread the pieces out so they are not overlapping. Season with kosher salt and freshly ground black pepper to taste.</p>
+    <p>If using raw turkey skin, make sure the pieces are arranged evenly so they cook as consistently as possible.</p>
+
+    <h3>3. Bake until browned and crispy</h3>
+    <p>Place the sheet tray in the preheated oven and bake until the turkey skin is well browned and crisp.</p>
+    <p>Already-cooked turkey skin generally takes approximately 5–10 minutes. Raw turkey skin will require additional cooking time because it must first cook through and render its remaining fat before becoming crisp.</p>
+    <p>Cooking time varies depending on the thickness of the skin and how much fat remains attached. Watch closely throughout the process to prevent burning.</p>
+    <p>When finished, the skin should be visibly browned and crisp rather than soft or rubbery.</p>
+
+    <h3>4. Cool and serve</h3>
+    <p>Remove the sheet tray from the oven and allow the turkey skin to cool until it is comfortable to handle.</p>
+    <p>As it cools, the skin will become firmer and easier to break into pieces. Crumble or break it into the desired size.</p>
+    <p>Serve immediately as a crunchy topping for salads, soups, twice-baked potatoes, or any dish where you would normally use crispy bacon.</p>
+
+    <hr class="rule">
+    <h2>Tips for the Best Results</h2>
+
+    <ul>
+      <li><strong>Use leftover cooked turkey skin:</strong> This is an excellent way to repurpose skin removed from a roasted turkey. Since it has already been cooked, it generally needs only a short time in the oven to become crisp.</li>
+      <li><strong>Allow extra time for raw skin:</strong> Freshly removed raw turkey skin takes longer to cook than leftover roasted skin. It needs sufficient time for the fat to render and the skin to cook through before becoming crisp.</li>
+      <li><strong>Arrange in a single layer:</strong> Avoid overlapping the pieces. A single layer encourages more even cooking and browning.</li>
+      <li><strong>Keep a close eye on the oven:</strong> Turkey skin can go from beautifully browned to burnt very quickly, especially when it is thin or has already been cooked.</li>
+      <li><strong>Pay attention to thickness:</strong> Thicker pieces and skin with more attached fat may require additional cooking time. Thin pieces can crisp much faster.</li>
+      <li><strong>Let the skin cool:</strong> Allowing the skin to cool briefly after baking helps it firm up and develop a more satisfying crunch.</li>
+      <li><strong>Keep the seasoning simple:</strong> Kosher salt and freshly ground black pepper complement the natural richness of the rendered turkey fat without overpowering it.</li>
+      <li><strong>Use parchment for easier cleanup:</strong> Parchment paper is optional but can make cleaning the sheet tray easier after cooking.</li>
+      <li><strong>Break into pieces just before serving:</strong> For the best texture, crumble or break the crispy skin shortly before adding it to your finished dish.</li>
+    </ul>
+
+    <hr class="rule">
+    <h2>Ingredient Notes and Variations</h2>
+
+    <h3>Turkey skin</h3>
+    <p>Both raw and already-cooked turkey skin work for this recipe. Leftover roasted turkey skin is especially convenient because much of the cooking and fat rendering has already taken place.</p>
+    <p>Freshly removed raw turkey skin will need additional oven time. The exact amount depends on its thickness and the amount of attached fat.</p>
+
+    <h3>Kosher salt</h3>
+    <p>Salt enhances the natural savory flavor of the turkey skin. Season to taste, keeping in mind that leftover cooked turkey skin may already contain salt from its original preparation.</p>
+
+    <h3>Freshly ground black pepper</h3>
+    <p>Black pepper adds a little warmth and complexity. Use as much or as little as desired.</p>
+
+    <hr class="rule">
+    <h2>Raw vs. Already-Cooked Turkey Skin</h2>
+
+    <p>The starting condition of the turkey skin makes the biggest difference in cooking time.</p>
+
+    <h3>Already-cooked turkey skin</h3>
+    <p>Leftover skin from a roasted turkey generally needs only approximately 5–10 minutes in a 375°F oven to become browned and crisp. Keep a close watch, as it can burn quickly.</p>
+
+    <h3>Raw turkey skin</h3>
+    <p>Freshly removed raw skin requires additional cooking time. It must cook through and render its remaining fat before reaching a crisp texture.</p>
+    <p>Because thickness and fat content vary, use the appearance and texture of the skin rather than relying exclusively on a fixed cooking time. Ensure raw poultry skin is thoroughly cooked before serving.</p>
+
+    <hr class="rule">
+    <h2>Ways to Use Crispy Turkey Skin Bacon</h2>
+
+    <p>Once cooled and broken into pieces, crispy turkey skin can be used much like traditional bacon bits.</p>
+
+    <ul>
+      <li><strong>Salads:</strong> Sprinkle over green salads, roasted vegetable salads, or warm grain salads for a crunchy, savory finish.</li>
+      <li><strong>Soups:</strong> Use as a garnish for creamy vegetable soups, potato soup, or turkey soup.</li>
+      <li><strong>Twice-baked potatoes:</strong> Scatter over the finished potatoes for extra crunch and richness.</li>
+      <li><strong>Vegetables:</strong> Add to roasted Brussels sprouts, green beans, or other vegetable side dishes.</li>
+      <li><strong>Sandwiches:</strong> Use as a crunchy addition to sandwiches and wraps.</li>
+      <li><strong>Other dishes:</strong> Substitute wherever crispy bacon or bacon bits would normally provide a savory, crunchy topping.</li>
+    </ul>
+
+    <hr class="rule">
+    <h2>Troubleshooting</h2>
+
+    <h3>If the turkey skin is still chewy</h3>
+    <p>It may need additional cooking time. Return it to the oven and continue baking, checking frequently until the skin is thoroughly cooked and crisp.</p>
+
+    <h3>If the turkey skin is browning too quickly</h3>
+    <p>Remove it from the oven before it burns. Thin pieces and skin that has already been cooked can brown very quickly.</p>
+
+    <h3>If the pieces are cooking unevenly</h3>
+    <p>Differences in thickness and attached fat can cause uneven browning. Arrange pieces in a single layer and remove individual pieces as they become crisp, if necessary.</p>
+
+    <h3>If the skin becomes soft after cooling</h3>
+    <p>It may not have been crisp enough when removed from the oven, or it may have absorbed moisture. Return it to the oven briefly to restore its crispness, watching carefully.</p>
+
+    <hr class="rule">
+    <h2>Timing and Preparation Notes</h2>
+
+    <p><strong>Working time:</strong> Approximately 5 minutes.</p>
+    <p><strong>Total time:</strong> Approximately 15–20 minutes, depending on whether the turkey skin is raw or already cooked.</p>
+    <p><strong>Servings:</strong> 4.</p>
+    <p>The original recipe specifies approximately 5–10 minutes of baking for already-cooked turkey skin. Raw skin requires additional time, so total preparation time will vary.</p>
+
+    <div class="callout">
+      <strong>Serving suggestion:</strong> Break the cooled turkey skin into small, irregular pieces and scatter over a salad, bowl of soup, or twice-baked potato. Its rich, savory flavor and crispy texture make it an excellent way to add a bacon-like finishing touch to a dish.
+    </div>
+  </section>`
+  },
+   
   "mashed-potatoes":{
    title:"Vegan Microwave Mashed Potatoes",eyebrow:"A cozy, plant-based side",
    intro:"These mashed potatoes are made with simple, inexpensive pantry ingredients rather than specialty vegan products. They're naturally dairy-free, creamy, and mild enough to pair with traditional Thanksgiving dishes. The basic recipe has a subtle savory, herbal flavor, with optional variations depending on what you're serving.",
@@ -483,7 +1046,155 @@ li{padding:2px 0}
     <hr class="rule"><h2>A Few Tips for the Best Results</h2>
     <ul><li><strong>Use russet potatoes:</strong> Their naturally fluffy texture makes them ideal for mashing.</li><li><strong>Don't wrap in plastic:</strong> Use a microwave-safe plate.</li><li><strong>Check for doneness:</strong> A skewer should slide easily into the center.</li><li><strong>Mash while hot:</strong> This helps create a smoother texture.</li><li><strong>Don't overmix:</strong> A potato ricer is best; a hand potato masher is next.</li><li><strong>Add liquid gradually:</strong> You can always add more, but you can't easily take it out.</li><li><strong>Keep warm:</strong> Cover the finished potatoes and keep them warm until serving. Add a splash of warm water and stir if they become too thick.</li></ul>
     <div class="callout"><strong>Thanksgiving note:</strong> Keep the finished potatoes covered and warm until the rest of the feast is ready. A little warm broth can bring them back to their creamy best.</div>
-   </section>`
+   </section>` 
+  },
+   
+"mac-n-cheese":{
+  title:"The Fastest Mac & Cheese",
+  eyebrow:"A quick, creamy, one-pan stovetop mac and cheese",
+  intro:"Frankie Celenza's speedy macaroni and cheese uses a clever one-pan technique: the pasta cooks directly in chicken stock instead of being boiled and drained separately. Fontina and cheddar melt into the starchy cooking liquid, while a little butter and cream create a rich, silky finish. With just a handful of ingredients and minimal cleanup, this is an easy weeknight mac and cheese that comes together in approximately 10–15 minutes.",
+  html:renderRecipeIndexCard({
+    title:"The Fastest Mac & Cheese",
+    servings:"2",
+    prepTime:"5 minutes",
+    cookTime:"5–10 minutes",
+    equipment:[
+      "Medium skillet or sauté pan",
+      "Cutting board",
+      "Chef's knife",
+      "Box grater",
+      "Measuring cups and spoons",
+      "Wooden spoon or heat-resistant spatula",
+      "Serving bowls"
+    ],
+    ingredients:[
+      "1½ tbsp butter, divided",
+      "1 medium shallot, finely minced",
+      "1 cup small elbow macaroni, dry (approximately 3¾ oz)",
+      "1 cup chicken stock, divided",
+      "½ cup fontina cheese, freshly grated (approximately 1¾ oz)",
+      "½ cup cheddar cheese, freshly grated (approximately 1¾ oz)",
+      "1 tbsp heavy cream",
+      "1 tbsp fresh chives, finely minced"
+    ],
+    quickInstructions:[
+      "Finely mince shallot and chives. Grate fontina and cheddar cheese.",
+      "Melt 1 tbsp butter in a skillet over medium-high heat. Add shallot and sauté until softened and fragrant.",
+      "Add dry macaroni and ½ cup chicken stock. Stir and cook until most of the liquid is absorbed.",
+      "Add remaining stock as needed and continue cooking until pasta is tender, stirring frequently.",
+      "Reduce heat. Add grated fontina and cheddar, stirring until melted and creamy.",
+      "Stir in remaining ½ tbsp butter and heavy cream until glossy and smooth.",
+      "Garnish with fresh chives and serve immediately."
+    ]
+  }) + `
+
+  <section class="recipe-details" aria-label="Full recipe and additional notes">
+    <div class="eyebrow">The full recipe</div>
+    <h2>About this recipe</h2>
+    <p>This quick macaroni and cheese from Frankie Celenza uses a simple but effective shortcut: rather than boiling pasta in a separate pot of water, the macaroni cooks directly in chicken stock in the same skillet used to prepare the rest of the dish.</p>
+
+    <p>As the pasta cooks, it absorbs the flavorful stock and releases starch into the remaining liquid. That starchy liquid helps create the foundation for a creamy cheese sauce without making a traditional butter-and-flour roux.</p>
+
+    <p>A combination of fontina and cheddar provides the best of both worlds: fontina melts beautifully and creates a smooth, creamy consistency, while cheddar contributes the familiar sharp, savory flavor associated with classic macaroni and cheese.</p>
+
+    <p>A little heavy cream and butter finish the sauce, and fresh chives add color and a mild onion flavor.</p>
+
+    <p>The original recipe is designed to be exceptionally fast, with the video advertising a preparation time of under six minutes. For a more realistic home-cooking estimate, allow approximately 10–15 minutes, depending on pasta size, skillet temperature, and how quickly ingredients are prepared.</p>
+
+    <hr class="rule">
+    <h2>Detailed instructions</h2>
+
+    <h3>1. Prepare the ingredients</h3>
+    <p>Finely mince the shallot and fresh chives. Grate the fontina and cheddar cheese using a box grater.</p>
+    <p>Measure the chicken stock, butter, and heavy cream so everything is ready to add as the pasta cooks.</p>
+    <p>Freshly grated cheese is preferable to packaged pre-shredded cheese because it generally melts more smoothly.</p>
+
+    <h3>2. Sauté the shallot</h3>
+    <p>Place a medium skillet over medium-high heat. Add 1 tablespoon of butter.</p>
+    <p>Once melted, add the minced shallot and sauté until softened and fragrant, stirring frequently. Avoid browning or burning the shallot.</p>
+
+    <h3>3. Cook the macaroni directly in the stock</h3>
+    <p>Add the dry elbow macaroni directly to the skillet with the shallot. Pour in ½ cup of chicken stock and stir to combine.</p>
+    <p>Allow the pasta to cook, stirring frequently so it doesn't stick to the bottom of the skillet. The pasta will absorb the stock as it cooks, and the remaining liquid will become slightly thickened with released pasta starch.</p>
+
+    <h3>4. Add the remaining stock as needed</h3>
+    <p>Check the pasta periodically for doneness. If the initial stock has been absorbed but the macaroni is still too firm, gradually add the remaining ½ cup of chicken stock.</p>
+    <p>Continue cooking and stirring until the pasta is tender but still retains some structure.</p>
+    <p>The goal is to have cooked pasta with a small amount of starchy liquid remaining in the skillet. Avoid allowing the pan to become completely dry before the pasta is finished cooking.</p>
+
+    <h3>5. Melt in the cheeses</h3>
+    <p>Once the macaroni is cooked, reduce the heat to low. Add the grated fontina and cheddar.</p>
+    <p>Stir gently until the cheese melts and coats the pasta. The residual heat and starchy cooking liquid should help create a smooth, cohesive sauce.</p>
+    <p>If the sauce becomes too thick, add a small splash of warm chicken stock and stir until incorporated.</p>
+
+    <h3>6. Finish with butter and cream</h3>
+    <p>Add the remaining ½ tablespoon of butter and 1 tablespoon of heavy cream.</p>
+    <p>Stir until everything is incorporated and the sauce looks smooth, glossy, and creamy.</p>
+    <p>Keep the heat low. Avoid boiling the sauce after adding the cheese and cream, as excessive heat can cause the cheese to separate or become oily.</p>
+
+    <h3>7. Garnish and serve</h3>
+    <p>Remove from the heat and divide between serving bowls. Sprinkle with freshly minced chives.</p>
+    <p>Serve immediately while the cheese sauce is warm and creamy.</p>
+
+    <hr class="rule">
+    <h2>A Few Tips for the Best Results</h2>
+    <ul>
+      <li><strong>Use small elbow macaroni:</strong> Small pasta shapes cook quickly and are particularly well suited to the limited-liquid cooking method.</li>
+      <li><strong>Use a skillet with enough surface area:</strong> A medium skillet gives the pasta room to cook evenly and makes stirring easier.</li>
+      <li><strong>Stir frequently:</strong> Because the pasta cooks in a relatively small amount of liquid, it can stick to the bottom of the skillet. Frequent stirring helps distribute heat and liquid.</li>
+      <li><strong>Add stock gradually:</strong> Start with half the stock and add the remainder as needed. Different pasta brands and shapes absorb different amounts of liquid.</li>
+      <li><strong>Don't drain the pasta:</strong> The starchy liquid left in the skillet is important to the sauce. It helps the cheese bind to the pasta and creates a creamy consistency.</li>
+      <li><strong>Grate your own cheese:</strong> Freshly grated fontina and cheddar generally melt more smoothly than packaged shredded cheese.</li>
+      <li><strong>Choose complementary cheeses:</strong> Fontina provides a creamy melt, while cheddar supplies the stronger, familiar mac-and-cheese flavor.</li>
+      <li><strong>Add cheese after the pasta is cooked:</strong> This prevents the cheese from spending too much time over direct heat and helps avoid a grainy or separated sauce.</li>
+      <li><strong>Keep the heat low when melting cheese:</strong> High heat can cause cheese proteins to tighten and release fat, resulting in an oily sauce.</li>
+      <li><strong>Serve immediately:</strong> The sauce thickens as it cools. Mac and cheese is at its creamiest immediately after preparation.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>The secret to the speed:</strong> Cooking the macaroni directly in chicken stock eliminates the separate pasta pot, boiling water, draining, and additional cleanup. The pasta starch also helps form the cheese sauce, so there's no need to prepare a traditional roux.
+    </div>
+
+    <hr class="rule">
+    <h2>Troubleshooting</h2>
+
+    <h3>If the pasta is still firm but the liquid is gone</h3>
+    <p>Add a little more warm chicken stock, approximately 1–2 tablespoons at a time. Continue cooking and stirring until the pasta is tender.</p>
+
+    <h3>If the sauce is too thick</h3>
+    <p>Stir in a tablespoon of warm chicken stock at a time until the sauce loosens to your preferred consistency.</p>
+
+    <h3>If the sauce is too thin</h3>
+    <p>Continue stirring over low heat briefly to allow some excess moisture to evaporate. Remember that the sauce will also thicken as it cools.</p>
+
+    <h3>If the cheese becomes oily or grainy</h3>
+    <p>The cheese may have been exposed to excessive heat. Remove the skillet from the burner and stir gently. A small splash of warm stock or cream may help bring the sauce back together, although a severely separated sauce may not fully recover.</p>
+
+    <h3>If the pasta sticks to the skillet</h3>
+    <p>Reduce the heat slightly and stir more frequently. Add a small amount of stock if the pan is becoming too dry.</p>
+
+    <hr class="rule">
+    <h2>Variations and Substitutions</h2>
+
+    <ul>
+      <li><strong>Vegetarian version:</strong> Replace chicken stock with vegetable stock.</li>
+      <li><strong>Sharper cheese flavor:</strong> Substitute extra-sharp cheddar for regular cheddar.</li>
+      <li><strong>Different melting cheese:</strong> Gruyère or Monterey Jack can replace some or all of the fontina. Choose a cheese that melts smoothly.</li>
+      <li><strong>Extra richness:</strong> Replace the heavy cream with half-and-half or add a little more butter.</li>
+      <li><strong>More seasoning:</strong> Add freshly ground black pepper, a pinch of mustard powder, or a small amount of smoked paprika.</li>
+      <li><strong>Fresh herb variation:</strong> Substitute finely chopped parsley for some of the chives.</li>
+    </ul>
+
+    <hr class="rule">
+    <h2>Storage and Reheating</h2>
+    <p>Mac and cheese is best eaten immediately, but leftovers can be refrigerated in an airtight container for up to 3–4 days.</p>
+    <p>To reheat, place the pasta in a small saucepan over low heat. Add a splash of milk, cream, or chicken stock and stir gently until warmed through. The added liquid helps loosen the cheese sauce as it reheats.</p>
+    <p>Avoid reheating over high heat, which can cause the cheese sauce to separate.</p>
+
+    <div class="callout">
+      <strong>Recipe note:</strong> The ingredient quantities are based on the original recipe description. The detailed instructions, timing guidance, troubleshooting, and suggested substitutions have been expanded for practical home cooking. Stock absorption and final sauce consistency will vary with pasta shape, brand, and skillet size.
+    </div>
+  </section>`
   }
  };
  const title=document.getElementById("page-title"), eyebrow=document.getElementById("eyebrow");
@@ -495,10 +1206,15 @@ li{padding:2px 0}
   const key=requestedKey ? (pages[requestedKey] ? requestedKey : "mission-statement") : "mission-statement";
   const page=pages[key];
   title.textContent=page.title;eyebrow.textContent=page.eyebrow;intro.textContent=page.intro;content.innerHTML=page.html;
-  card.classList.toggle(
-   "recipe-layout-active",
-   key==="mashed-potatoes" || key==="turkey"
-  );card.classList.toggle("mission-page",key==="mission-statement");
+  const recipePages = [
+    "turkey",
+    "veggie-tray",
+    "mashed-potatoes",
+    "turkey-skin-bacon",
+    "mac-n-cheese"
+  ];
+  card.classList.toggle("recipe-layout-active", recipePages.includes(key));
+  card.classList.toggle("mission-page", key === "mission-statement");
   links.forEach(link=>{
    if(link.dataset.page===key) link.setAttribute("aria-current","page");
    else link.removeAttribute("aria-current");
