@@ -121,6 +121,7 @@ li{padding:2px 0}
 .skip-link{position:fixed;top:8px;left:8px;z-index:100;padding:10px 16px;background:#fffaf0;color:#000;border:2px solid #000;border-radius:5px;font:700 1rem/1.4 system-ui,sans-serif;text-decoration:none;transform:translateY(-150%);}
 .skip-link:focus{transform:translateY(0);outline:3px solid #f2df9b;outline-offset:3px;}
 [hidden]{display:none!important}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:720px){
  body{padding-top:82px}
  .shell{width:min(100% - 22px,620px);margin:16px auto 30px}
@@ -148,24 +149,25 @@ li{padding:2px 0}
   <a class="skip-link" href="#main-content">
     Skip to main content
   </a>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="decor-leaf" viewBox="0 0 48 48"><path d="M24 43C7 32 8 13 24 4c16 9 17 28 0 39Z"/><path d="M24 43 24 8M24 25l-9-8m9 18 10-12"/></symbol><symbol id="decor-acorn" viewBox="0 0 48 48"><path d="M16 19c-5 5-7 13-3 19 5 7 17 7 22 0 4-6 2-14-3-19Z"/><path d="M14 18c1-7 19-7 20 0l-2 5H16Z"/><path d="M23 11c0-4 4-6 7-5"/></symbol><symbol id="decor-pumpkin" viewBox="0 0 48 48"><path d="M24 14c-12-8-22 2-19 16 2 12 13 15 19 8 6 7 17 4 19-8 3-14-7-24-19-16Z"/><path d="M24 14c-5 8-5 17 0 24m0-24c5 8 5 17 0 24M24 14c-2-5 0-8 4-9"/></symbol></svg>
 <div class="decor" aria-hidden="true">
- <svg class="leaf leaf-a" viewBox="0 0 48 48"><path d="M24 43C7 32 8 13 24 4c16 9 17 28 0 39Z"/><path d="M24 43 24 8M24 25l-9-8m9 18 10-12"/></svg>
- <svg class="leaf leaf-b" viewBox="0 0 48 48"><path d="M24 43C7 32 8 13 24 4c16 9 17 28 0 39Z"/><path d="M24 43 24 8M24 25l-9-8m9 18 10-12"/></svg>
- <svg class="acorn acorn-a" viewBox="0 0 48 48"><path d="M16 19c-5 5-7 13-3 19 5 7 17 7 22 0 4-6 2-14-3-19Z"/><path d="M14 18c1-7 19-7 20 0l-2 5H16Z"/><path d="M23 11c0-4 4-6 7-5"/></svg>
- <svg class="pumpkin pumpkin-a" viewBox="0 0 48 48"><path d="M24 14c-12-8-22 2-19 16 2 12 13 15 19 8 6 7 17 4 19-8 3-14-7-24-19-16Z"/><path d="M24 14c-5 8-5 17 0 24m0-24c5 8 5 17 0 24M24 14c-2-5 0-8 4-9"/></svg>
- <svg class="leaf leaf-c" viewBox="0 0 48 48"><path d="M24 43C7 32 8 13 24 4c16 9 17 28 0 39Z"/><path d="M24 43 24 8M24 25l-9-8m9 18 10-12"/></svg>
- <svg class="acorn acorn-b" viewBox="0 0 48 48"><path d="M16 19c-5 5-7 13-3 19 5 7 17 7 22 0 4-6 2-14-3-19Z"/><path d="M14 18c1-7 19-7 20 0l-2 5H16Z"/><path d="M23 11c0-4 4-6 7-5"/></svg>
- <svg class="leaf leaf-d" viewBox="0 0 48 48"><path d="M24 43C7 32 8 13 24 4c16 9 17 28 0 39Z"/><path d="M24 43 24 8M24 25l-9-8m9 18 10-12"/></svg>
- <svg class="pumpkin pumpkin-b" viewBox="0 0 48 48"><path d="M24 14c-12-8-22 2-19 16 2 12 13 15 19 8 6 7 17 4 19-8 3-14-7-24-19-16Z"/><path d="M24 14c-5 8-5 17 0 24m0-24c5 8 5 17 0 24M24 14c-2-5 0-8 4-9"/></svg>
+ <svg class="leaf leaf-a" viewBox="0 0 48 48"><use href="#decor-leaf"/></svg>
+ <svg class="leaf leaf-b" viewBox="0 0 48 48"><use href="#decor-leaf"/></svg>
+ <svg class="acorn acorn-a" viewBox="0 0 48 48"><use href="#decor-acorn"/></svg>
+ <svg class="pumpkin pumpkin-a" viewBox="0 0 48 48"><use href="#decor-pumpkin"/></svg>
+ <svg class="leaf leaf-c" viewBox="0 0 48 48"><use href="#decor-leaf"/></svg>
+ <svg class="acorn acorn-b" viewBox="0 0 48 48"><use href="#decor-acorn"/></svg>
+ <svg class="leaf leaf-d" viewBox="0 0 48 48"><use href="#decor-leaf"/></svg>
+ <svg class="pumpkin pumpkin-b" viewBox="0 0 48 48"><use href="#decor-pumpkin"/></svg>
 
- <svg class="leaf leaf-e" viewBox="0 0 48 48"><path d="M24 43C7 32 8 13 24 4c16 9 17 28 0 39Z"/><path d="M24 43 24 8M24 25l-9-8m9 18 10-12"/></svg>
- <svg class="acorn acorn-c" viewBox="0 0 48 48"><path d="M16 19c-5 5-7 13-3 19 5 7 17 7 22 0 4-6 2-14-3-19Z"/><path d="M14 18c1-7 19-7 20 0l-2 5H16Z"/><path d="M23 11c0-4 4-6 7-5"/></svg>
- <svg class="pumpkin pumpkin-c" viewBox="0 0 48 48"><path d="M24 14c-12-8-22 2-19 16 2 12 13 15 19 8 6 7 17 4 19-8 3-14-7-24-19-16Z"/><path d="M24 14c-5 8-5 17 0 24m0-24c5 8 5 17 0 24M24 14c-2-5 0-8 4-9"/></svg>
- <svg class="leaf leaf-f" viewBox="0 0 48 48"><path d="M24 43C7 32 8 13 24 4c16 9 17 28 0 39Z"/><path d="M24 43 24 8M24 25l-9-8m9 18 10-12"/></svg>
- <svg class="leaf leaf-g" viewBox="0 0 48 48"><path d="M24 43C7 32 8 13 24 4c16 9 17 28 0 39Z"/><path d="M24 43 24 8M24 25l-9-8m9 18 10-12"/></svg>
- <svg class="acorn acorn-d" viewBox="0 0 48 48"><path d="M16 19c-5 5-7 13-3 19 5 7 17 7 22 0 4-6 2-14-3-19Z"/><path d="M14 18c1-7 19-7 20 0l-2 5H16Z"/><path d="M23 11c0-4 4-6 7-5"/></svg>
- <svg class="pumpkin pumpkin-d" viewBox="0 0 48 48"><path d="M24 14c-12-8-22 2-19 16 2 12 13 15 19 8 6 7 17 4 19-8 3-14-7-24-19-16Z"/><path d="M24 14c-5 8-5 17 0 24m0-24c5 8 5 17 0 24M24 14c-2-5 0-8 4-9"/></svg>
- <svg class="leaf leaf-h" viewBox="0 0 48 48"><path d="M24 43C7 32 8 13 24 4c16 9 17 28 0 39Z"/><path d="M24 43 24 8M24 25l-9-8m9 18 10-12"/></svg>
+ <svg class="leaf leaf-e" viewBox="0 0 48 48"><use href="#decor-leaf"/></svg>
+ <svg class="acorn acorn-c" viewBox="0 0 48 48"><use href="#decor-acorn"/></svg>
+ <svg class="pumpkin pumpkin-c" viewBox="0 0 48 48"><use href="#decor-pumpkin"/></svg>
+ <svg class="leaf leaf-f" viewBox="0 0 48 48"><use href="#decor-leaf"/></svg>
+ <svg class="leaf leaf-g" viewBox="0 0 48 48"><use href="#decor-leaf"/></svg>
+ <svg class="acorn acorn-d" viewBox="0 0 48 48"><use href="#decor-acorn"/></svg>
+ <svg class="pumpkin pumpkin-d" viewBox="0 0 48 48"><use href="#decor-pumpkin"/></svg>
+ <svg class="leaf leaf-h" viewBox="0 0 48 48"><use href="#decor-leaf"/></svg>
 </div>
 <header class="site-header">
  <div class="brand"><span class="emoji" role="img" aria-label="Turkey">🦃</span><span>Don't Be A Turkey</span><span class="emoji" role="img" aria-label="Roast turkey">🍗</span></div>
@@ -331,11 +333,7 @@ li{padding:2px 0}
         color:#111;
       ">
 
-        <caption style="
-          padding:8px;
-          font-size:1px;
-          color:#fff;
-        ">Thanksgiving Day cooking schedule from 9:30 AM to 1:00 PM</caption>
+        <caption class="visually-hidden">Thanksgiving Day cooking schedule from 9:30 AM to 1:00 PM</caption>
 
         <colgroup>
           <col style="width:128px">
@@ -362,9 +360,9 @@ li{padding:2px 0}
               <th scope="row" style="background:#ed7900;color:white;padding:5px">
                 Stove/Burners
               </th>
-              <td colspan="7" aria-label="Stove and burner activity across the morning"
+              <td colspan="8" aria-label="Stove and burner activity across the morning"
                 style="padding:4px;border:1px solid #999">
-                <div style="height:14px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                <div style="height:14px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(12.5% - 1px),#aaa calc(12.5% - 1px),#aaa 12.5%)">
                   <span style="position:absolute;left:6.5%;width:93.5%;top:5px;height:5px;background:#e87500"></span>
                 </div>
               </td>
@@ -372,9 +370,9 @@ li{padding:2px 0}
 
             <tr>
               <th scope="row" style="background:#ed1717;color:white;padding:5px">Oven</th>
-              <td colspan="7" aria-label="Oven activity: early window, long middle window, and final window"
+              <td colspan="8" aria-label="Oven activity: early window, long middle window, and final window"
                 style="padding:4px;border:1px solid #999">
-                <div style="height:14px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                <div style="height:14px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(12.5% - 1px),#aaa calc(12.5% - 1px),#aaa 12.5%)">
                   <span style="position:absolute;left:0;width:12.6%;top:4px;height:6px;background:#efa0ad"></span>
                   <span style="position:absolute;left:13%;width:76%;top:4px;height:6px;background:#e51c2a"></span>
                   <span style="position:absolute;left:89%;width:11%;top:4px;height:6px;background:#efa0ad"></span>
@@ -386,9 +384,9 @@ li{padding:2px 0}
               <th scope="row" style="background:#efb000;color:white;padding:5px">
                 <strong>Stuffing</strong>
               </th>
-              <td colspan="7" aria-label="Stuffing preparation and cooking windows"
+              <td colspan="8" aria-label="Stuffing preparation and cooking windows"
                 style="padding:4px;border:1px solid #999">
-                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(12.5% - 1px),#aaa calc(12.5% - 1px),#aaa 12.5%)">
                   <span style="position:absolute;left:49%;width:6%;top:1px;height:16px;background:#e6a900;border:1px solid #777;border-radius:4px"></span>
                   <span style="position:absolute;left:70%;width:6.5%;top:6px;height:6px;background:#e51c2a"></span>
                   <span style="position:absolute;left:76.5%;width:1%;top:1px;height:16px;background:#e6a900;border:1px solid #777"></span>
@@ -399,9 +397,9 @@ li{padding:2px 0}
 
             <tr>
               <th scope="row" style="background:#e8b06e;color:white;padding:5px">Rolls</th>
-              <td colspan="7" aria-label="Roll preparation and baking window"
+              <td colspan="8" aria-label="Roll preparation and baking window"
                 style="padding:4px;border:1px solid #999">
-                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(12.5% - 1px),#aaa calc(12.5% - 1px),#aaa 12.5%)">
                   <span style="position:absolute;left:72%;width:4.5%;top:1px;height:16px;background:#f3b36f;border:1px solid #888;border-radius:4px"></span>
                   <span style="position:absolute;left:80.5%;width:8.5%;top:6px;height:6px;background:#e51c2a"></span>
                 </div>
@@ -412,9 +410,9 @@ li{padding:2px 0}
               <th scope="row" style="background:#a8790a;color:white;padding:5px">
                 <strong>Turkey</strong>
               </th>
-              <td colspan="7" aria-label="Turkey preparation and cooking milestones"
+              <td colspan="8" aria-label="Turkey preparation and cooking milestones"
                 style="padding:4px;border:1px solid #999">
-                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(12.5% - 1px),#aaa calc(12.5% - 1px),#aaa 12.5%)">
                   <span style="position:absolute;left:2.5%;width:4.1%;top:1px;height:16px;background:#a8790a;border:1px solid #777;border-radius:4px"></span>
                   <span style="position:absolute;left:13%;width:2.1%;top:1px;height:16px;background:#a8790a;border:1px solid #777;border-radius:4px"></span>
                   <span style="position:absolute;left:47%;width:2.1%;top:1px;height:16px;background:#a8790a;border:1px solid #777;border-radius:4px"></span>
@@ -426,9 +424,9 @@ li{padding:2px 0}
 
             <tr>
               <th scope="row" style="background:#d78b9e;color:white;padding:5px">Cranberry Sauce</th>
-              <td colspan="7" aria-label="Cranberry sauce preparation and holding window"
+              <td colspan="8" aria-label="Cranberry sauce preparation and holding window"
                 style="padding:4px;border:1px solid #999">
-                <div style="height:14px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                <div style="height:14px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(12.5% - 1px),#aaa calc(12.5% - 1px),#aaa 12.5%)">
                   <span style="position:absolute;left:6.5%;width:6.3%;top:1px;height:12px;background:#e99aaa;border:1px solid #999;border-radius:3px"></span>
                   <span style="position:absolute;left:13%;width:87%;top:5px;height:5px;background:#6f9bc7"></span>
                 </div>
@@ -437,9 +435,9 @@ li{padding:2px 0}
 
             <tr>
               <th scope="row" style="background:#f4f0a1;color:#111;padding:5px">Mashed Potatoes</th>
-              <td colspan="7" aria-label="Mashed potato preparation windows and final holding time"
+              <td colspan="8" aria-label="Mashed potato preparation windows and final holding time"
                 style="padding:4px;border:1px solid #999">
-                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(12.5% - 1px),#aaa calc(12.5% - 1px),#aaa 12.5%)">
                   <span style="position:absolute;left:15%;width:4.2%;top:1px;height:16px;background:#f5f3a4;border:1px solid #999;border-radius:4px"></span>
                   <span style="position:absolute;left:30.8%;width:4.2%;top:1px;height:16px;background:#f5f3a4;border:1px solid #999;border-radius:4px"></span>
                   <span style="position:absolute;left:89%;width:11%;top:6px;height:6px;background:#e6a15d"></span>
@@ -449,9 +447,9 @@ li{padding:2px 0}
 
             <tr>
               <th scope="row" style="background:#72a58a;color:white;padding:5px">Simple Side¹</th>
-              <td colspan="7" aria-label="First optional side dish preparation and cooking windows"
+              <td colspan="8" aria-label="First optional side dish preparation and cooking windows"
                 style="padding:4px;border:1px solid #999">
-                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(12.5% - 1px),#aaa calc(12.5% - 1px),#aaa 12.5%)">
                   <span style="position:absolute;left:19.2%;width:4.2%;top:1px;height:16px;background:#9fc9b0;border:1px solid #888;border-radius:4px"></span>
                   <span style="position:absolute;left:49.5%;width:13.8%;top:6px;height:6px;background:#e51c2a"></span>
                   <span style="position:absolute;left:59.8%;width:1.2%;top:1px;height:16px;background:#9fc9b0;border:1px solid #888"></span>
@@ -462,9 +460,9 @@ li{padding:2px 0}
 
             <tr>
               <th scope="row" style="background:#9294b5;color:white;padding:5px">Simple Side²</th>
-              <td colspan="7" aria-label="Second optional side dish preparation and cooking windows"
+              <td colspan="8" aria-label="Second optional side dish preparation and cooking windows"
                 style="padding:4px;border:1px solid #999">
-                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(12.5% - 1px),#aaa calc(12.5% - 1px),#aaa 12.5%)">
                   <span style="position:absolute;left:23.5%;width:4.3%;top:1px;height:16px;background:#aeb0cf;border:1px solid #888;border-radius:4px"></span>
                   <span style="position:absolute;left:49.5%;width:18.7%;top:6px;height:6px;background:#e51c2a"></span>
                   <span style="position:absolute;left:63%;width:1.2%;top:1px;height:16px;background:#aeb0cf;border:1px solid #888"></span>
@@ -475,9 +473,9 @@ li{padding:2px 0}
 
             <tr>
               <th scope="row" style="background:#a95600;color:white;padding:5px">Turkey Skin</th>
-              <td colspan="7" aria-label="Turkey skin preparation and cooking windows"
+              <td colspan="8" aria-label="Turkey skin preparation and cooking windows"
                 style="padding:4px;border:1px solid #999">
-                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(12.5% - 1px),#aaa calc(12.5% - 1px),#aaa 12.5%)">
                   <span style="position:absolute;left:64%;width:2.2%;top:1px;height:16px;background:#a95600;border:1px solid #777;border-radius:4px"></span>
                   <span style="position:absolute;left:70%;width:2.4%;top:6px;height:6px;background:#e51c2a"></span>
                   <span style="position:absolute;left:89%;width:11%;top:6px;height:6px;background:#efa0ad"></span>
@@ -489,9 +487,9 @@ li{padding:2px 0}
               <th scope="row" style="background:#244b68;color:white;padding:5px">
                 <strong>Stock</strong>
               </th>
-              <td colspan="7" aria-label="Stock preparation and simmering window"
+              <td colspan="8" aria-label="Stock preparation and simmering window"
                 style="padding:4px;border:1px solid #999">
-                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(12.5% - 1px),#aaa calc(12.5% - 1px),#aaa 12.5%)">
                   <span style="position:absolute;left:46.7%;width:2.5%;top:1px;height:16px;background:#315c7c;border:1px solid #777;border-radius:4px"></span>
                   <span style="position:absolute;left:49.2%;width:31.5%;top:6px;height:6px;background:#e87500"></span>
                   <span style="position:absolute;left:89%;width:11%;top:6px;height:6px;background:#e6a15d"></span>
@@ -501,9 +499,9 @@ li{padding:2px 0}
 
             <tr>
               <th scope="row" style="background:#f4ef9a;color:#111;padding:5px">Corn on the Cob</th>
-              <td colspan="7" aria-label="Corn preparation and cooking window"
+              <td colspan="8" aria-label="Corn preparation and cooking window"
                 style="padding:4px;border:1px solid #999">
-                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(12.5% - 1px),#aaa calc(12.5% - 1px),#aaa 12.5%)">
                   <span style="position:absolute;left:76.5%;width:4.2%;top:1px;height:16px;background:#f5f36a;border:1px solid #999;border-radius:4px"></span>
                   <span style="position:absolute;left:80.7%;width:8.3%;top:6px;height:6px;background:#e6a15d"></span>
                   <span style="position:absolute;left:89%;width:11%;top:6px;height:6px;background:#e6a15d"></span>
@@ -515,9 +513,9 @@ li{padding:2px 0}
               <th scope="row" style="background:#e94b0a;color:white;padding:5px">
                 <strong>Gravy</strong>
               </th>
-              <td colspan="7" aria-label="Gravy preparation and finishing window"
+              <td colspan="8" aria-label="Gravy preparation and finishing window"
                 style="padding:4px;border:1px solid #999">
-                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(14.2857% - 1px),#aaa calc(14.2857% - 1px),#aaa 14.2857%)">
+                <div style="height:18px;position:relative;background:repeating-linear-gradient(to right,#eee 0,#eee calc(12.5% - 1px),#aaa calc(12.5% - 1px),#aaa 12.5%)">
                   <span style="position:absolute;left:80.7%;width:4.5%;top:1px;height:16px;background:#ed4b0a;border:1px solid #777;border-radius:4px"></span>
                   <span style="position:absolute;left:85.2%;width:14.8%;top:6px;height:6px;background:#e87500"></span>
                 </div>
@@ -1210,6 +1208,13 @@ li{padding:2px 0}
  const intro=document.getElementById("intro"), content=document.getElementById("page-content");
  const card=document.querySelector(".recipe-card");
  const links=[...document.querySelectorAll("[data-page]")];
+ const recipePages = [
+  "turkey",
+  "veggie-tray",
+  "mashed-potatoes",
+  "turkey-skin-bacon",
+  "mac-n-cheese"
+ ];
  function render(){
   const requestedKey=location.hash.slice(1);
   const key=requestedKey ? (pages[requestedKey] ? requestedKey : "mission-statement") : "mission-statement";
@@ -1222,13 +1227,6 @@ li{padding:2px 0}
   if(page.html !== null){
     content.innerHTML=page.html;
   }
-  const recipePages = [
-    "turkey",
-    "veggie-tray",
-    "mashed-potatoes",
-    "turkey-skin-bacon",
-    "mac-n-cheese"
-  ];
   card.classList.toggle("recipe-layout-active", recipePages.includes(key));
   card.classList.toggle("mission-page", key === "mission-statement");
   links.forEach(link=>{
