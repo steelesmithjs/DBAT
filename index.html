@@ -72,13 +72,12 @@ main{min-width:0}
  max-width:78ch;margin:0 auto
 }
 .recipe-card.mission-page .eyebrow,.recipe-card.mission-page .intro,
-.recipe-card.recipe-layout-active .eyebrow,.recipe-card.recipe-layout-active .intro,
-.recipe-card.recipe-layout-active #page-title{display:none}
+.recipe-card.recipe-layout-active .eyebrow{display:none}
 .mission-page h1{margin:0 0 18px;font-size:clamp(1.9rem,4vw,2.55rem)}
-.mission-page #page-content > h2,.recipe-layout-active .recipe-details h2{
+.mission-page #page-content > h2,.recipe-layout-active .recipe-details h3{
  margin:0 0 20px;font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.25
 }
-.mission-page #page-content > h3,.recipe-layout-active .recipe-details h3{
+.mission-page #page-content > h3,.recipe-layout-active .recipe-details h4{
  margin:25px 0 8px;font-size:1rem;line-height:1.45;font-weight:700
 }
 .mission-page #page-content > p,.recipe-layout-active .recipe-details p{
@@ -86,20 +85,20 @@ main{min-width:0}
 }
 
 .recipe-index-card{background:#fffdf7;border:1px solid #d8cfbd;border-radius:2px;padding:14px 18px 18px;box-shadow:0 5px 14px rgba(63,40,27,.15);color:#000}
-.recipe-index-card h1{margin:0 0 6px;padding:0 0 5px;color:#000;font:700 clamp(1.45rem,3vw,2rem)/1.2 Georgia,"Times New Roman",serif;border-bottom:2px solid #c87979}
+.recipe-index-card h2{margin:0 0 6px;padding:0 0 5px;color:#000;font:700 clamp(1.45rem,3vw,2rem)/1.2 Georgia,"Times New Roman",serif;border-bottom:2px solid #c87979}
 .index-meta{display:flex;flex-wrap:wrap;gap:5px 18px;margin:0 0 10px;padding:0 0 6px;color:#000;font:600 .82rem/1.75 system-ui,sans-serif;border-bottom:1px solid rgba(100,151,194,.55)}
 .index-meta span{white-space:nowrap}
 .index-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
 .index-column{min-width:0;padding:0 18px 2px 0}
 .index-column+.index-column{border-left:2px solid #000;padding:0 0 2px 20px}
-.recipe-index-card h2{margin:0;color:#000;font:700 .8rem/1.8 system-ui,sans-serif}
+.recipe-index-card h3{margin:0;color:#000;font:700 .8rem/1.8 system-ui,sans-serif}
 .ruled-copy{color:#000;font:400 .8rem/1.8 system-ui,sans-serif;line-height:1.8}
 .ruled-copy ul,.ruled-copy ol{margin:0;padding:0 0 0 1.15rem}
 .ruled-copy li{margin:0;padding:0;line-height:1.8;border-bottom:1px solid rgba(100,151,194,.58)}
 .index-brief{margin-top:12px;padding-top:9px;border-top:1px solid rgba(100,151,194,.55)}
-.index-brief h2{margin:0}
+.index-brief h3{margin:0}
 .recipe-details{max-width:78ch;margin:24px auto 0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;color:#000}
-.recipe-details h2,.recipe-details h3{color:#3f281b}
+.recipe-details h3,.recipe-details h4{color:#3f281b}
 .recipe-details p,.recipe-details li{color:#000}
 .recipe-details .eyebrow{margin-bottom:6px}
 .card-content{position:relative}
@@ -283,17 +282,17 @@ li{padding:2px 0}
  function renderRecipeIndexCard({title,servings,prepTime,cookTime,equipment,ingredients,quickInstructions}){
   const list = (items,tag="ul") => `<${tag}>${items.map(item=>`<li>${escapeCardText(item)}</li>`).join("")}</${tag}>`;
   return `<section class="recipe-index-card" aria-label="Quick recipe card">
-   <h1>${escapeCardText(title)}</h1>
+   <h2>${escapeCardText(title)}</h2>
    <div class="index-meta" aria-label="Recipe timing and yield">
     <span>Servings: ${escapeCardText(servings)}</span>
     <span>Prep time: ${escapeCardText(prepTime)}</span>
     <span>Cook time: ${escapeCardText(cookTime)}</span>
    </div>
    <div class="index-columns">
-    <section class="index-column"><h2>Equipment</h2><div class="ruled-copy">${list(equipment)}</div></section>
-    <section class="index-column"><h2>Ingredients</h2><div class="ruled-copy">${list(ingredients)}</div></section>
+    <section class="index-column"><h3>Equipment</h3><div class="ruled-copy">${list(equipment)}</div></section>
+    <section class="index-column"><h3>Ingredients</h3><div class="ruled-copy">${list(ingredients)}</div></section>
    </div>
-   <section class="index-brief"><h2>Quick instructions</h2><div class="ruled-copy">${list(quickInstructions,"ol")}</div></section>
+   <section class="index-brief"><h3>Quick instructions</h3><div class="ruled-copy">${list(quickInstructions,"ol")}</div></section>
   </section>`;
  }
 
@@ -554,7 +553,7 @@ li{padding:2px 0}
   },
 
      "turkey":{
-   title:"Roast Turkey & Stock from a Frozen Turkey",
+   title:"Roast Turkey & Stock",
    eyebrow:"The centerpiece of Thanksgiving",
    intro:"Start with a frozen turkey, partially roast it, then break it down into individual cuts. Roast each piece to its ideal doneness while browning the bones and trimmings for a deeply flavorful homemade stock.",
    html:renderRecipeIndexCard({
@@ -596,7 +595,7 @@ li{padding:2px 0}
    <section class="recipe-details" aria-label="Full turkey recipe and cooking notes">
 
     <div class="eyebrow">The full recipe</div>
-    <h2>About this recipe</h2>
+    <h3>About this recipe</h3>
     <p>This method starts with a frozen turkey to retain its natural juices, then breaks the bird down into individual sections so each cut can cook to its own ideal doneness.</p>
     <p>Turkey breast is lean and dries out more easily than dark meat. Thighs and drumsticks contain more connective tissue and benefit from longer cooking and higher finished temperatures.</p>
 
@@ -605,9 +604,9 @@ li{padding:2px 0}
     </div>
 
     <hr class="rule">
-    <h2>Detailed Instructions</h2>
+    <h3>Detailed Instructions</h3>
 
-    <h3>1. Par-Bake the Turkey from Frozen</h3>
+    <h4>1. Par-Bake the Turkey from Frozen</h4>
     <p>Preheat the oven to 200–250°F.</p>
     <p>Place the frozen turkey breast-side up in a roasting pan. Wedge two halved onions underneath the turkey to help hold it in place.</p>
     <p>After approximately 10–15 minutes, when the surface of the skin becomes wet, briefly remove the turkey and generously sprinkle with kosher salt.</p>
@@ -617,7 +616,7 @@ li{padding:2px 0}
      <strong>Important:</strong> Check that the cavity and giblet package are thawed enough to remove safely. Remove the turkey from the oven before breaking it down.
     </div>
 
-    <h3>2. Break Down the Turkey</h3>
+    <h4>2. Break Down the Turkey</h4>
     <p>Transfer the turkey to a large cutting board. Use a sharp boning or chef's knife to separate the individual cuts.</p>
     <ul>
      <li>Remove the wings and thighs by cutting through their joints.</li>
@@ -634,7 +633,7 @@ li{padding:2px 0}
      <strong>Knife technique:</strong> Locate the joints rather than attempting to cut through bones. A sharp knife makes this process significantly easier.
     </div>
 
-    <h3>3. Roast Everything</h3>
+    <h4>3. Roast Everything</h4>
     <p>Set the oven to broil.</p>
     <p>Generously season all turkey pieces with seasoned salt on both sides.</p>
     <p>Arrange the turkey pieces across two rimmed sheet pans, leaving space between pieces. Mirror the arrangement so each pan has a breast toward the center and thighs and legs toward the outside.</p>
@@ -656,7 +655,7 @@ li{padding:2px 0}
      <strong>Temperature note:</strong> Cooking times are approximate. Use a reliable thermometer rather than relying on time alone. The 155°F breast target is a time-and-temperature cooking approach, not an unconditional food-safety endpoint; verify an appropriate safe temperature and holding time for the turkey.
     </div>
 
-    <h3>4. Make the Stock</h3>
+    <h4>4. Make the Stock</h4>
     <p>Transfer the roasted carcass and other stock components to a large stockpot.</p>
     <p>After removing the meat and bones, deglaze each roasting pan and sheet pan with hot water. Use a metal spatula to scrape up all the browned bits. Add this flavorful liquid to the stockpot.</p>
     <p>Add the carrots, thyme, and whole black peppercorns.</p>
@@ -670,7 +669,7 @@ li{padding:2px 0}
      <strong>The secret to great stock is browning.</strong> Roasting the bones and trimmings develops deep, roasted flavors that simply simmering raw bones cannot provide. Don't skip deglazing the pans.
     </div>
 
-    <h3>5. Prepare and Serve the Turkey</h3>
+    <h4>5. Prepare and Serve the Turkey</h4>
     <p>Slice the breast meat against the grain.</p>
     <p>Pull the meat from the thighs, separate out inedible connective tissue and cartilage, and coarsely chop the meat.</p>
     <p>Leave the drumsticks whole or prepare them in the same manner as the thighs.</p>
@@ -679,33 +678,33 @@ li{padding:2px 0}
     <p>Spoon gravy over the turkey or serve it separately.</p>
 
     <hr class="rule">
-    <h2>Discussion: Why This Method Works</h2>
+    <h3>Discussion: Why This Method Works</h3>
 
-    <h3>The Cooking Method</h3>
+    <h4>The Cooking Method</h4>
     <p>The central idea is to start with a frozen turkey to retain natural juices, then break it down into individual sections. This allows each cut to cook faster and reach its own appropriate doneness.</p>
     <p>Turkey breast is lean and dries out more easily than dark meat. Thighs and drumsticks contain more connective tissue and benefit from considerably longer cooking and higher finished temperatures.</p>
 
-    <h3>Breaking Down the Turkey</h3>
+    <h4>Breaking Down the Turkey</h4>
     <p>A sharp knife is essential. The important thing is to locate the joints rather than attempting to cut through bones.</p>
     <p>The backbone, wing tips, neck, and miscellaneous trimmings should all be saved for stock.</p>
     <p>Wing tips are particularly useful because their connective tissue contributes gelatin, giving the finished stock more body.</p>
     <p>Removing the wishbone before taking off the breasts makes it easier to remove each breast intact.</p>
 
-    <h3>The Stock</h3>
+    <h4>The Stock</h4>
     <p>The secret to a flavorful stock is browning.</p>
     <p>Roasting the turkey bones and trimmings before simmering develops deep roasted flavors that you won't get by simply putting raw bones into water.</p>
     <p>Don't skip deglazing the roasting pans. Those browned bits contain a tremendous amount of flavor. Scrape them thoroughly and add the liquid to the stockpot.</p>
     <p>A gentle simmer is preferable to a vigorous boil. Straining rather than pressing the solids also helps produce a cleaner stock.</p>
 
-    <h3>Roasting Temperatures and Doneness</h3>
+    <h4>Roasting Temperatures and Doneness</h4>
     <p>Thighs and drumsticks benefit from higher temperatures, typically around 175–190°F, for a more tender texture.</p>
     <p>Cooking times are approximate and depend on turkey size, oven performance, and the starting temperature of the meat. Use a thermometer rather than relying on time alone.</p>
 
-    <h3>Resting the Turkey</h3>
+    <h4>Resting the Turkey</h4>
     <p>Removing the meat from the hot sheet pan and transferring it to a wire rack prevents residual heat from continuing to cook the underside as aggressively.</p>
 
     <hr class="rule">
-    <h2>Additional Tips for Success</h2>
+    <h3>Additional Tips for Success</h3>
     <ul>
      <li><strong>Keep the cuts separate:</strong> Each piece cooks at a different rate. Remove individual pieces as they finish.</li>
      <li><strong>Save the trimmings:</strong> Bones, wing tips, and neck are valuable stock ingredients.</li>
@@ -723,7 +722,7 @@ li{padding:2px 0}
   },
 
   "veggie-tray":{
-  title:"Vegetable Tray with Thanksgiving Hummus",
+  title:"Vegetables and Dip",
   eyebrow:"A creamy, savory, hummus-inspired autumn vegetable dip",
   intro:"This simple, hummus-inspired dip uses cranberry (borlotti) beans instead of chickpeas, with gently fried garlic and rosemary-infused olive oil providing its distinctive flavor. The beans are simmered until tender, then blended with lemon juice and the aromatic oil into a smooth, creamy dip. It's naturally vegan, gluten-free, and free of dairy, eggs, nuts, and sesame, making it a lovely accompaniment to a Thanksgiving vegetable tray.",
   html:renderRecipeIndexCard({
@@ -764,7 +763,7 @@ li{padding:2px 0}
 
   <section class="recipe-details" aria-label="Full recipe and additional notes">
     <div class="eyebrow">The full recipe</div>
-    <h2>About this recipe</h2>
+    <h3>About this recipe</h3>
 
     <p>This dip takes inspiration from traditional hummus but uses cranberry beans (borlotti beans) for a nuttier, earthier flavor. Unlike many traditional hummus recipes, it contains no tahini. Instead, gently fried garlic and rosemary-infused olive oil provide richness and depth.</p>
 
@@ -773,28 +772,28 @@ li{padding:2px 0}
     <p>The result is a creamy, savory dip with a distinctly autumnal character that pairs particularly well with carrots, celery, and other fresh vegetables.</p>
 
     <hr class="rule">
-    <h2>Detailed instructions</h2>
+    <h3>Detailed instructions</h3>
 
-    <h3>1. Prepare the beans</h3>
+    <h4>1. Prepare the beans</h4>
     <p>Optionally strain the canned beans through a fine-mesh sieve, reserving the canned liquid for another use.</p>
     <p>Transfer the beans to a medium saucepan and cover with fresh water. Bring to a gentle simmer and cook for 10–15 minutes, until very tender. Drain well.</p>
 
-    <h3>2. Prepare the garlic-rosemary oil</h3>
+    <h4>2. Prepare the garlic-rosemary oil</h4>
     <p>Combine the olive oil and sliced garlic in a small skillet or saucepan. Heat over low to medium-low heat for approximately 4–6 minutes, stirring occasionally, until the garlic is very soft, fragrant, and lightly browned.</p>
     <p>Remove the pan from the heat and add the whole rosemary sprig. Allow it to steep in the cooling oil for approximately 10 minutes.</p>
     <p>Remove the rosemary sprig. Reserve a little infused oil for garnishing, if desired.</p>
 
-    <h3>3. Blend the dip</h3>
+    <h4>3. Blend the dip</h4>
     <p>Transfer the warm beans to a blender or food processor. Add the softened garlic, infused olive oil, lemon juice, salt, and black pepper.</p>
     <p>Blend until smooth, scraping down the sides as necessary. Add cold water or reserved bean cooking liquid one tablespoon at a time until the desired consistency is reached.</p>
 
-    <h3>4. Adjust and serve</h3>
+    <h4>4. Adjust and serve</h4>
     <p>Taste and adjust the seasoning. Add additional lemon juice for brightness, salt if needed, or a little more olive oil for richness.</p>
     <p>Transfer to a shallow serving bowl. Finish with the reserved garlic-rosemary oil and freshly cracked black pepper. A few pieces of fried garlic can also be reserved for garnish.</p>
     <p>Serve at room temperature with fresh carrots, celery, and other vegetables.</p>
 
     <hr class="rule">
-    <h2>Tips for the Best Results</h2>
+    <h3>Tips for the Best Results</h3>
 
     <ul>
       <li><strong>Cook the beans until very tender:</strong> Canned beans have already been cooked, but an additional 10–15 minute simmer in fresh water can soften them further and make blending easier.</li>
@@ -810,50 +809,50 @@ li{padding:2px 0}
     </ul>
 
     <hr class="rule">
-    <h2>Ingredient Notes and Substitutions</h2>
+    <h3>Ingredient Notes and Substitutions</h3>
 
-    <h3>Cranberry beans</h3>
+    <h4>Cranberry beans</h4>
     <p>Cranberry beans, also known as borlotti or Roman beans, have a cream-colored appearance with reddish-brown markings before cooking. They offer a nuttier, earthier flavor than many common white beans and a naturally creamy texture.</p>
     <p>Other beans can be substituted, but cranberry beans are preferred for their distinctive flavor.</p>
 
-    <h3>Garlic</h3>
+    <h4>Garlic</h4>
     <p>Five to six cloves provide a pronounced but mellow garlic flavor. The gentle frying process softens the sharpness of fresh garlic while developing sweetness and savory depth.</p>
 
-    <h3>Rosemary</h3>
+    <h4>Rosemary</h4>
     <p>One substantial sprig provides a noticeable but restrained herbal character. Removing the rosemary after steeping keeps the dip smooth and avoids an overpowering or woody flavor.</p>
 
-    <h3>Olive oil</h3>
+    <h4>Olive oil</h4>
     <p>Extra virgin olive oil provides both the base for the aromatic infusion and much of the dip's richness. Choose an oil with a pleasant flavor that isn't excessively bitter or peppery.</p>
 
-    <h3>Bean liquid</h3>
+    <h4>Bean liquid</h4>
     <p>The liquid from canned beans can be reserved for other cooking applications. It may also be used in place of some of the water when adjusting the dip's consistency.</p>
 
     <hr class="rule">
-    <h2>Blender vs. Food Processor</h2>
+    <h3>Blender vs. Food Processor</h3>
     <p>Either appliance works. A high-powered blender can produce an especially smooth consistency, while a food processor is often more forgiving when working with thicker mixtures.</p>
     <p>When using a blender, start with the beans and garlic, then incorporate the oil gradually. Add liquid in small increments and use the tamper if available. Stop periodically to scrape down the sides.</p>
     <p>Warm beans are generally easier to blend than cold beans. Avoid adding excessive liquid just to keep the blades moving.</p>
 
     <hr class="rule">
-    <h2>Troubleshooting</h2>
+    <h3>Troubleshooting</h3>
 
-    <h3>If the dip is too thick</h3>
+    <h4>If the dip is too thick</h4>
     <p>Add cold water or reserved bean cooking liquid one tablespoon at a time, blending between additions.</p>
 
-    <h3>If the dip is grainy</h3>
+    <h4>If the dip is grainy</h4>
     <p>Continue blending. If necessary, add a little liquid to help the mixture circulate. Make sure the beans were simmered until very tender.</p>
 
-    <h3>If the dip tastes flat</h3>
+    <h4>If the dip tastes flat</h4>
     <p>Add a little more salt or lemon juice. Beans and olive oil can mute flavors, so small seasoning adjustments can make a significant difference.</p>
 
-    <h3>If the garlic tastes bitter</h3>
+    <h4>If the garlic tastes bitter</h4>
     <p>The garlic may have browned too deeply. Avoid cooking it beyond a light golden color, and remove the skillet from the heat before adding the rosemary.</p>
 
-    <h3>If the dip is too loose</h3>
+    <h4>If the dip is too loose</h4>
     <p>Blend in a few additional cooked beans if available, or refrigerate briefly to allow the mixture to firm up.</p>
 
     <hr class="rule">
-    <h2>Storage and Make-Ahead</h2>
+    <h3>Storage and Make-Ahead</h3>
     <p>Prepare the dip up to one day ahead and refrigerate in an airtight container. Allow it to sit at room temperature briefly before serving, then stir and adjust the consistency if needed.</p>
     <p>Refrigerate leftovers promptly and use within 3–4 days. Do not leave the dip at room temperature for more than two hours.</p>
 
@@ -864,11 +863,11 @@ li{padding:2px 0}
 },
    
 "turkey-skin-bacon":{
-  title:"Crispy Turkey Skin Bacon",
+  title:'Turkey "Bacon"',
   eyebrow:"A simple, savory, ultra-crispy alternative to traditional bacon",
   intro:"Crispy turkey skin bacon transforms leftover cooked turkey skin or freshly removed raw turkey skin into a rich, crunchy topping. Seasoned simply with kosher salt and freshly ground black pepper, the skin is roasted until deeply browned and crisp. Break it into pieces and use it anywhere you would enjoy crispy bacon, from salads and soups to twice-baked potatoes. This is an especially useful way to make the most of leftover turkey after a holiday meal.",
   html:renderRecipeIndexCard({
-    title:"Crispy Turkey Skin Bacon",
+    title:'Turkey "Bacon"',
     servings:"4",
     prepTime:"5 minutes",
     cookTime:"10–15 minutes",
@@ -897,7 +896,7 @@ li{padding:2px 0}
 
   <section class="recipe-details" aria-label="Full recipe and additional notes">
     <div class="eyebrow">The full recipe</div>
-    <h2>About this recipe</h2>
+    <h3>About this recipe</h3>
 
     <p>Crispy turkey skin bacon is a simple way to turn turkey skin into a crunchy, savory ingredient that can be used much like traditional bacon. It works equally well with leftover cooked turkey skin or freshly removed raw skin.</p>
 
@@ -906,30 +905,30 @@ li{padding:2px 0}
     <p>The finished pieces can be crumbled over salads, soups, baked potatoes, and other dishes that benefit from a crisp, bacon-like topping. It is particularly useful for making the most of leftover turkey after Thanksgiving or another roast turkey dinner.</p>
 
     <hr class="rule">
-    <h2>Detailed instructions</h2>
+    <h3>Detailed instructions</h3>
 
-    <h3>1. Preheat the oven</h3>
+    <h4>1. Preheat the oven</h4>
     <p>Preheat the oven to 375°F (350°F for a convection oven).</p>
     <p>Line a rimmed sheet tray with parchment paper if desired. Parchment makes cleanup easier, particularly when working with skin that still contains a substantial amount of fat.</p>
 
-    <h3>2. Arrange and season the turkey skin</h3>
+    <h4>2. Arrange and season the turkey skin</h4>
     <p>Arrange the turkey skin in a single layer on the prepared sheet tray, placing it fat-side down.</p>
     <p>Spread the pieces out so they are not overlapping. Season with kosher salt and freshly ground black pepper to taste.</p>
     <p>If using raw turkey skin, make sure the pieces are arranged evenly so they cook as consistently as possible.</p>
 
-    <h3>3. Bake until browned and crispy</h3>
+    <h4>3. Bake until browned and crispy</h4>
     <p>Place the sheet tray in the preheated oven and bake until the turkey skin is well browned and crisp.</p>
     <p>Already-cooked turkey skin generally takes approximately 5–10 minutes. Raw turkey skin will require additional cooking time because it must first cook through and render its remaining fat before becoming crisp.</p>
     <p>Cooking time varies depending on the thickness of the skin and how much fat remains attached. Watch closely throughout the process to prevent burning.</p>
     <p>When finished, the skin should be visibly browned and crisp rather than soft or rubbery.</p>
 
-    <h3>4. Cool and serve</h3>
+    <h4>4. Cool and serve</h4>
     <p>Remove the sheet tray from the oven and allow the turkey skin to cool until it is comfortable to handle.</p>
     <p>As it cools, the skin will become firmer and easier to break into pieces. Crumble or break it into the desired size.</p>
     <p>Serve immediately as a crunchy topping for salads, soups, twice-baked potatoes, or any dish where you would normally use crispy bacon.</p>
 
     <hr class="rule">
-    <h2>Tips for the Best Results</h2>
+    <h3>Tips for the Best Results</h3>
 
     <ul>
       <li><strong>Use leftover cooked turkey skin:</strong> This is an excellent way to repurpose skin removed from a roasted turkey. Since it has already been cooked, it generally needs only a short time in the oven to become crisp.</li>
@@ -944,32 +943,32 @@ li{padding:2px 0}
     </ul>
 
     <hr class="rule">
-    <h2>Ingredient Notes and Variations</h2>
+    <h3>Ingredient Notes and Variations</h3>
 
-    <h3>Turkey skin</h3>
+    <h4>Turkey skin</h4>
     <p>Both raw and already-cooked turkey skin work for this recipe. Leftover roasted turkey skin is especially convenient because much of the cooking and fat rendering has already taken place.</p>
     <p>Freshly removed raw turkey skin will need additional oven time. The exact amount depends on its thickness and the amount of attached fat.</p>
 
-    <h3>Kosher salt</h3>
+    <h4>Kosher salt</h4>
     <p>Salt enhances the natural savory flavor of the turkey skin. Season to taste, keeping in mind that leftover cooked turkey skin may already contain salt from its original preparation.</p>
 
-    <h3>Freshly ground black pepper</h3>
+    <h4>Freshly ground black pepper</h4>
     <p>Black pepper adds a little warmth and complexity. Use as much or as little as desired.</p>
 
     <hr class="rule">
-    <h2>Raw vs. Already-Cooked Turkey Skin</h2>
+    <h3>Raw vs. Already-Cooked Turkey Skin</h3>
 
     <p>The starting condition of the turkey skin makes the biggest difference in cooking time.</p>
 
-    <h3>Already-cooked turkey skin</h3>
+    <h4>Already-cooked turkey skin</h4>
     <p>Leftover skin from a roasted turkey generally needs only approximately 5–10 minutes in a 375°F oven to become browned and crisp. Keep a close watch, as it can burn quickly.</p>
 
-    <h3>Raw turkey skin</h3>
+    <h4>Raw turkey skin</h4>
     <p>Freshly removed raw skin requires additional cooking time. It must cook through and render its remaining fat before reaching a crisp texture.</p>
     <p>Because thickness and fat content vary, use the appearance and texture of the skin rather than relying exclusively on a fixed cooking time. Ensure raw poultry skin is thoroughly cooked before serving.</p>
 
     <hr class="rule">
-    <h2>Ways to Use Crispy Turkey Skin Bacon</h2>
+    <h3>Ways to Use Crispy Turkey Skin Bacon</h3>
 
     <p>Once cooled and broken into pieces, crispy turkey skin can be used much like traditional bacon bits.</p>
 
@@ -983,22 +982,22 @@ li{padding:2px 0}
     </ul>
 
     <hr class="rule">
-    <h2>Troubleshooting</h2>
+    <h3>Troubleshooting</h3>
 
-    <h3>If the turkey skin is still chewy</h3>
+    <h4>If the turkey skin is still chewy</h4>
     <p>It may need additional cooking time. Return it to the oven and continue baking, checking frequently until the skin is thoroughly cooked and crisp.</p>
 
-    <h3>If the turkey skin is browning too quickly</h3>
+    <h4>If the turkey skin is browning too quickly</h4>
     <p>Remove it from the oven before it burns. Thin pieces and skin that has already been cooked can brown very quickly.</p>
 
-    <h3>If the pieces are cooking unevenly</h3>
+    <h4>If the pieces are cooking unevenly</h4>
     <p>Differences in thickness and attached fat can cause uneven browning. Arrange pieces in a single layer and remove individual pieces as they become crisp, if necessary.</p>
 
-    <h3>If the skin becomes soft after cooling</h3>
+    <h4>If the skin becomes soft after cooling</h4>
     <p>It may not have been crisp enough when removed from the oven, or it may have absorbed moisture. Return it to the oven briefly to restore its crispness, watching carefully.</p>
 
     <hr class="rule">
-    <h2>Timing and Preparation Notes</h2>
+    <h3>Timing and Preparation Notes</h3>
 
     <p><strong>Working time:</strong> Approximately 5 minutes.</p>
     <p><strong>Total time:</strong> Approximately 15–20 minutes, depending on whether the turkey skin is raw or already cooked.</p>
@@ -1012,7 +1011,7 @@ li{padding:2px 0}
   },
    
   "mashed-potatoes":{
-   title:"Vegan Microwave Mashed Potatoes",eyebrow:"A cozy, plant-based side",
+   title:"Mashed Potatoes",eyebrow:"A cozy, plant-based side",
    intro:"These mashed potatoes are made with simple, inexpensive pantry ingredients rather than specialty vegan products. They're naturally dairy-free, creamy, and mild enough to pair with traditional Thanksgiving dishes. The basic recipe has a subtle savory, herbal flavor, with optional variations depending on what you're serving.",
    html:renderRecipeIndexCard({
     title:"Vegan Microwave Mashed Potatoes",
@@ -1040,24 +1039,24 @@ li{padding:2px 0}
      "Add warm broth gradually to adjust texture. Taste, season, and serve."
     ]
    }) + `   <section class="recipe-details" aria-label="Full recipe and additional notes">
-    <div class="eyebrow">The full recipe</div><h2>About this recipe</h2>
+    <div class="eyebrow">The full recipe</div><h3>About this recipe</h3>
     <p>These mashed potatoes are made with simple, inexpensive pantry ingredients rather than specialty vegan products. They're naturally dairy-free, creamy, and mild enough to pair with traditional Thanksgiving dishes. The basic recipe has a subtle savory, herbal flavor, with optional variations depending on what you're serving.</p>
-    <hr class="rule"><h2>Detailed instructions</h2>
-    <h3>1. Prepare the potatoes</h3><p>Scrub potatoes thoroughly. Pierce each potato several times with a fork. Leave the skins on while microwaving.</p>
-    <h3>2. Microwave the potatoes</h3><p>Arrange potatoes in a single layer on a microwave-safe plate.</p><ul><li>Microwave on HIGH for 5 minutes.</li><li>Flip potatoes and microwave another 5 minutes.</li><li>Continue cooking in 2–3 minute increments until completely fork-tender.</li><li>Remove individual potatoes as they finish cooking, allowing larger potatoes to continue cooking.</li></ul><p>Depending on potato size and microwave wattage, this may take approximately 10–18 minutes total.</p>
-    <h3>3. Prepare the seasoned oil</h3><p>In a small saucepan over low heat, gently warm the oil. Add rosemary and garlic powder. Stir for 30–60 seconds, taking care not to burn the seasonings.</p><p>Remove from heat. Slowly whisk in the warm vegetable broth or water, followed by the vinegar. The mixture should remain warm.</p>
-    <h3>4. Scoop the potatoes</h3><p>Carefully remove potatoes from the microwave. Let cool just enough to handle. Cut open and scoop the insides into a large mixing bowl. Discard skins or save some to mix in.</p>
-    <h3>5. Mash and season</h3><p>For the smoothest texture, pass the hot potatoes through a potato ricer into a large bowl. Alternatively, use a hand potato masher.</p><p>Add the seasoned oil mixture, onion powder, salt, and pepper. Mix gently until combined.</p>
-    <h3>6. Adjust consistency</h3><p>If needed, gradually add additional warm water or vegetable broth while mixing. Start with the smaller amount of liquid and add more until you reach your preferred consistency. Taste and adjust salt and seasonings.</p>
-    <h3>7. Serve</h3><p>Transfer to a serving bowl. Finish with freshly cracked pepper, a little paprika, fresh thyme, or chopped parsley if desired.</p>
-    <hr class="rule"><h2>A Few Tips for the Best Results</h2>
+    <hr class="rule"><h3>Detailed instructions</h3>
+    <h4>1. Prepare the potatoes</h4><p>Scrub potatoes thoroughly. Pierce each potato several times with a fork. Leave the skins on while microwaving.</p>
+    <h4>2. Microwave the potatoes</h4><p>Arrange potatoes in a single layer on a microwave-safe plate.</p><ul><li>Microwave on HIGH for 5 minutes.</li><li>Flip potatoes and microwave another 5 minutes.</li><li>Continue cooking in 2–3 minute increments until completely fork-tender.</li><li>Remove individual potatoes as they finish cooking, allowing larger potatoes to continue cooking.</li></ul><p>Depending on potato size and microwave wattage, this may take approximately 10–18 minutes total.</p>
+    <h4>3. Prepare the seasoned oil</h4><p>In a small saucepan over low heat, gently warm the oil. Add rosemary and garlic powder. Stir for 30–60 seconds, taking care not to burn the seasonings.</p><p>Remove from heat. Slowly whisk in the warm vegetable broth or water, followed by the vinegar. The mixture should remain warm.</p>
+    <h4>4. Scoop the potatoes</h4><p>Carefully remove potatoes from the microwave. Let cool just enough to handle. Cut open and scoop the insides into a large mixing bowl. Discard skins or save some to mix in.</p>
+    <h4>5. Mash and season</h4><p>For the smoothest texture, pass the hot potatoes through a potato ricer into a large bowl. Alternatively, use a hand potato masher.</p><p>Add the seasoned oil mixture, onion powder, salt, and pepper. Mix gently until combined.</p>
+    <h4>6. Adjust consistency</h4><p>If needed, gradually add additional warm water or vegetable broth while mixing. Start with the smaller amount of liquid and add more until you reach your preferred consistency. Taste and adjust salt and seasonings.</p>
+    <h4>7. Serve</h4><p>Transfer to a serving bowl. Finish with freshly cracked pepper, a little paprika, fresh thyme, or chopped parsley if desired.</p>
+    <hr class="rule"><h3>A Few Tips for the Best Results</h3>
     <ul><li><strong>Use russet potatoes:</strong> Their naturally fluffy texture makes them ideal for mashing.</li><li><strong>Don't wrap in plastic:</strong> Use a microwave-safe plate.</li><li><strong>Check for doneness:</strong> A skewer should slide easily into the center.</li><li><strong>Mash while hot:</strong> This helps create a smoother texture.</li><li><strong>Don't overmix:</strong> A potato ricer is best; a hand potato masher is next.</li><li><strong>Add liquid gradually:</strong> You can always add more, but you can't easily take it out.</li><li><strong>Keep warm:</strong> Cover the finished potatoes and keep them warm until serving. Add a splash of warm water and stir if they become too thick.</li></ul>
     <div class="callout"><strong>Thanksgiving note:</strong> Keep the finished potatoes covered and warm until the rest of the feast is ready. A little warm broth can bring them back to their creamy best.</div>
    </section>` 
   },
    
 "mac-n-cheese":{
-  title:"The Fastest Mac & Cheese",
+  title:"Macaroni & Cheese",
   eyebrow:"A quick, creamy, one-pan stovetop mac and cheese",
   intro:"Frankie Celenza's speedy macaroni and cheese uses a clever one-pan technique: the pasta cooks directly in chicken stock instead of being boiled and drained separately. Fontina and cheddar melt into the starchy cooking liquid, while a little butter and cream create a rich, silky finish. With just a handful of ingredients and minimal cleanup, this is an easy weeknight mac and cheese that comes together in approximately 10–15 minutes.",
   html:renderRecipeIndexCard({
@@ -1097,7 +1096,7 @@ li{padding:2px 0}
 
   <section class="recipe-details" aria-label="Full recipe and additional notes">
     <div class="eyebrow">The full recipe</div>
-    <h2>About this recipe</h2>
+    <h3>About this recipe</h3>
     <p>This quick macaroni and cheese from Frankie Celenza uses a simple but effective shortcut: rather than boiling pasta in a separate pot of water, the macaroni cooks directly in chicken stock in the same skillet used to prepare the rest of the dish.</p>
 
     <p>As the pasta cooks, it absorbs the flavorful stock and releases starch into the remaining liquid. That starchy liquid helps create the foundation for a creamy cheese sauce without making a traditional butter-and-flour roux.</p>
@@ -1109,42 +1108,42 @@ li{padding:2px 0}
     <p>The original recipe is designed to be exceptionally fast, with the video advertising a preparation time of under six minutes. For a more realistic home-cooking estimate, allow approximately 10–15 minutes, depending on pasta size, skillet temperature, and how quickly ingredients are prepared.</p>
 
     <hr class="rule">
-    <h2>Detailed instructions</h2>
+    <h3>Detailed instructions</h3>
 
-    <h3>1. Prepare the ingredients</h3>
+    <h4>1. Prepare the ingredients</h4>
     <p>Finely mince the shallot and fresh chives. Grate the fontina and cheddar cheese using a box grater.</p>
     <p>Measure the chicken stock, butter, and heavy cream so everything is ready to add as the pasta cooks.</p>
     <p>Freshly grated cheese is preferable to packaged pre-shredded cheese because it generally melts more smoothly.</p>
 
-    <h3>2. Sauté the shallot</h3>
+    <h4>2. Sauté the shallot</h4>
     <p>Place a medium skillet over medium-high heat. Add 1 tablespoon of butter.</p>
     <p>Once melted, add the minced shallot and sauté until softened and fragrant, stirring frequently. Avoid browning or burning the shallot.</p>
 
-    <h3>3. Cook the macaroni directly in the stock</h3>
+    <h4>3. Cook the macaroni directly in the stock</h4>
     <p>Add the dry elbow macaroni directly to the skillet with the shallot. Pour in ½ cup of chicken stock and stir to combine.</p>
     <p>Allow the pasta to cook, stirring frequently so it doesn't stick to the bottom of the skillet. The pasta will absorb the stock as it cooks, and the remaining liquid will become slightly thickened with released pasta starch.</p>
 
-    <h3>4. Add the remaining stock as needed</h3>
+    <h4>4. Add the remaining stock as needed</h4>
     <p>Check the pasta periodically for doneness. If the initial stock has been absorbed but the macaroni is still too firm, gradually add the remaining ½ cup of chicken stock.</p>
     <p>Continue cooking and stirring until the pasta is tender but still retains some structure.</p>
     <p>The goal is to have cooked pasta with a small amount of starchy liquid remaining in the skillet. Avoid allowing the pan to become completely dry before the pasta is finished cooking.</p>
 
-    <h3>5. Melt in the cheeses</h3>
+    <h4>5. Melt in the cheeses</h4>
     <p>Once the macaroni is cooked, reduce the heat to low. Add the grated fontina and cheddar.</p>
     <p>Stir gently until the cheese melts and coats the pasta. The residual heat and starchy cooking liquid should help create a smooth, cohesive sauce.</p>
     <p>If the sauce becomes too thick, add a small splash of warm chicken stock and stir until incorporated.</p>
 
-    <h3>6. Finish with butter and cream</h3>
+    <h4>6. Finish with butter and cream</h4>
     <p>Add the remaining ½ tablespoon of butter and 1 tablespoon of heavy cream.</p>
     <p>Stir until everything is incorporated and the sauce looks smooth, glossy, and creamy.</p>
     <p>Keep the heat low. Avoid boiling the sauce after adding the cheese and cream, as excessive heat can cause the cheese to separate or become oily.</p>
 
-    <h3>7. Garnish and serve</h3>
+    <h4>7. Garnish and serve</h4>
     <p>Remove from the heat and divide between serving bowls. Sprinkle with freshly minced chives.</p>
     <p>Serve immediately while the cheese sauce is warm and creamy.</p>
 
     <hr class="rule">
-    <h2>A Few Tips for the Best Results</h2>
+    <h3>A Few Tips for the Best Results</h3>
     <ul>
       <li><strong>Use small elbow macaroni:</strong> Small pasta shapes cook quickly and are particularly well suited to the limited-liquid cooking method.</li>
       <li><strong>Use a skillet with enough surface area:</strong> A medium skillet gives the pasta room to cook evenly and makes stirring easier.</li>
@@ -1163,25 +1162,25 @@ li{padding:2px 0}
     </div>
 
     <hr class="rule">
-    <h2>Troubleshooting</h2>
+    <h3>Troubleshooting</h3>
 
-    <h3>If the pasta is still firm but the liquid is gone</h3>
+    <h4>If the pasta is still firm but the liquid is gone</h4>
     <p>Add a little more warm chicken stock, approximately 1–2 tablespoons at a time. Continue cooking and stirring until the pasta is tender.</p>
 
-    <h3>If the sauce is too thick</h3>
+    <h4>If the sauce is too thick</h4>
     <p>Stir in a tablespoon of warm chicken stock at a time until the sauce loosens to your preferred consistency.</p>
 
-    <h3>If the sauce is too thin</h3>
+    <h4>If the sauce is too thin</h4>
     <p>Continue stirring over low heat briefly to allow some excess moisture to evaporate. Remember that the sauce will also thicken as it cools.</p>
 
-    <h3>If the cheese becomes oily or grainy</h3>
+    <h4>If the cheese becomes oily or grainy</h4>
     <p>The cheese may have been exposed to excessive heat. Remove the skillet from the burner and stir gently. A small splash of warm stock or cream may help bring the sauce back together, although a severely separated sauce may not fully recover.</p>
 
-    <h3>If the pasta sticks to the skillet</h3>
+    <h4>If the pasta sticks to the skillet</h4>
     <p>Reduce the heat slightly and stir more frequently. Add a small amount of stock if the pan is becoming too dry.</p>
 
     <hr class="rule">
-    <h2>Variations and Substitutions</h2>
+    <h3>Variations and Substitutions</h3>
 
     <ul>
       <li><strong>Vegetarian version:</strong> Replace chicken stock with vegetable stock.</li>
@@ -1193,7 +1192,7 @@ li{padding:2px 0}
     </ul>
 
     <hr class="rule">
-    <h2>Storage and Reheating</h2>
+    <h3>Storage and Reheating</h3>
     <p>Mac and cheese is best eaten immediately, but leftovers can be refrigerated in an airtight container for up to 3–4 days.</p>
     <p>To reheat, place the pasta in a small saucepan over low heat. Add a splash of milk, cream, or chicken stock and stir gently until warmed through. The added liquid helps loosen the cheese sauce as it reheats.</p>
     <p>Avoid reheating over high heat, which can cause the cheese sauce to separate.</p>
@@ -1207,6 +1206,7 @@ li{padding:2px 0}
  const title=document.getElementById("page-title"), eyebrow=document.getElementById("eyebrow");
  const intro=document.getElementById("intro"), content=document.getElementById("page-content");
  const card=document.querySelector(".recipe-card");
+ const missionContent=content.innerHTML;
  const links=[...document.querySelectorAll("[data-page]")];
  const recipePages = [
   "turkey",
@@ -1226,6 +1226,8 @@ li{padding:2px 0}
   // Only replace page content when a page supplies HTML.
   if(page.html !== null){
     content.innerHTML=page.html;
+  }else{
+    content.innerHTML=missionContent;
   }
   card.classList.toggle("recipe-layout-active", recipePages.includes(key));
   card.classList.toggle("mission-page", key === "mission-statement");
