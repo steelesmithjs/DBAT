@@ -92,7 +92,7 @@ main{min-width:0}
 .index-column{min-width:0;padding:0 18px 2px 0}
 .index-column+.index-column{border-left:2px solid #000;padding:0 0 2px 20px}
 .recipe-index-card h3{margin:0;color:#000;font:700 .8rem/1.8 system-ui,sans-serif}
-.ruled-copy{color:#000;font:400 .8rem/1.8 system-ui,sans-serif;line-height:1.8}
+.ruled-copy{color:#000;font:400 .8rem/1.8 system-ui,sans-serif}
 .ruled-copy ul,.ruled-copy ol{margin:0;padding:0 0 0 1.15rem}
 .ruled-copy li{margin:0;padding:0;line-height:1.8;border-bottom:1px solid rgba(100,151,194,.58)}
 .index-brief{margin-top:12px;padding-top:9px;border-top:1px solid rgba(100,151,194,.55)}
@@ -106,7 +106,6 @@ main{min-width:0}
 h1{margin:7px 0 8px;color:#3f281b;font-size:clamp(2rem,5vw,3rem);line-height:1.08}
 .intro{max-width:68ch;margin:0 0 23px;color:#3d3025;font-size:1.08rem}
 .rule{height:1px;border:0;background:#cdb58b;margin:20px 0}
-.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 h2{margin:0 0 10px;color:#56351f;font-size:1.3rem}
 h3{margin:18px 0 7px;color:#56351f;font-size:1.05rem}
 p{margin:0 0 13px}
@@ -114,8 +113,6 @@ ul,ol{padding-left:1.35rem;margin:8px 0 16px}
 li{padding:2px 0}
 .callout{margin:18px 0;padding:13px 16px;border-left:5px solid #8a3300;background:#ffe0c2;color:#000;border-radius:2px}
 .callout strong{color:#632500}
-.recipe-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
-.pill{display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:99px;background:#f2df9b;border:1px solid #765000;color:#000;font:600 .8rem system-ui,sans-serif}
 .footer{margin:17px 4px 0;text-align:center;color:#3f281b;font: .8rem system-ui,sans-serif}
 .skip-link{position:fixed;top:8px;left:8px;z-index:100;padding:10px 16px;background:#fffaf0;color:#000;border:2px solid #000;border-radius:5px;font:700 1rem/1.4 system-ui,sans-serif;text-decoration:none;transform:translateY(-150%);}
 .skip-link:focus{transform:translateY(0);outline:3px solid #f2df9b;outline-offset:3px;}
@@ -169,7 +166,7 @@ li{padding:2px 0}
  <svg class="leaf leaf-h" viewBox="0 0 48 48"><use href="#decor-leaf"/></svg>
 </div>
 <header class="site-header">
- <div class="brand"><span class="emoji" role="img" aria-label="Turkey">🦃</span><span>Don't Be A Turkey</span><span class="emoji" role="img" aria-label="Roast turkey">🍗</span></div>
+ <div class="brand"><span class="emoji" aria-hidden="true">🦃</span><span>Don't Be A Turkey</span><span class="emoji" aria-hidden="true">🍗</span></div>
  <p class="tagline">One Cook, One Kitchen, One Morning: Grand Feast</p>
 </header>
 <div class="shell">
@@ -214,10 +211,10 @@ li{padding:2px 0}
    <p class="nav-note">Two stops on the road to a splendid Thanksgiving table. Pick a section to turn the page.</p>
   </nav>
   <main id="main-content" tabindex="-1">
-   <article class="recipe-card" aria-live="polite">
+   <article class="recipe-card">
     <div class="card-content">
      <div class="eyebrow" id="eyebrow">Your holiday field guide</div>
-     <h1 id="page-title">Mission Statement</h1>
+     <h1 id="page-title" tabindex="-1">Mission Statement</h1>
      <p class="intro" id="intro"></p> 
      <div id="page-content" >
       <h2>Don't Be a Turkey: Our Mission, Our Vision, and Why We're Here</h2>
@@ -320,7 +317,7 @@ li{padding:2px 0}
         border:1px solid #777;
         background:#fff;
         margin:12px 0;
-      " tabindex="0" role="region"
+      " tabindex="0"
         aria-label="Scrollable Thanksgiving workflow timeline">
 
       <table style="
@@ -1237,7 +1234,11 @@ li{padding:2px 0}
   });
   document.title=page.title+" — Don't Be A Turkey";
  }
- window.addEventListener("hashchange",render);
+ window.addEventListener("hashchange",()=>{
+  render();
+  title.focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:"smooth"});
+ });
  links.forEach(link=>link.addEventListener("click",()=>{if(link.dataset.page===location.hash.slice(1))render()}));
  render();
 })();
