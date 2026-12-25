@@ -85,6 +85,7 @@ main{min-width:0}
 }
 
 .recipe-index-card{background:#fffdf7;border:1px solid #d8cfbd;border-radius:2px;padding:14px 18px 18px;box-shadow:0 5px 14px rgba(63,40,27,.15);color:#000}
+.recipe-card-stack{display:grid;gap:clamp(28px,5vw,44px)}
 .recipe-index-card h2{margin:0 0 6px;padding:0 0 5px;color:#000;font:700 clamp(1.45rem,3vw,2rem)/1.2 Georgia,"Times New Roman",serif;border-bottom:2px solid #c87979}
 .index-meta{display:flex;flex-wrap:wrap;gap:5px 18px;margin:0 0 10px;padding:0 0 6px;color:#000;font:600 .82rem/1.75 system-ui,sans-serif;border-bottom:1px solid rgba(100,151,194,.55)}
 .index-meta span{white-space:nowrap}
@@ -185,6 +186,10 @@ li{padding:2px 0}
          <span class="nav-icon" aria-hidden="true">📈</span>
         Workflow Timeline
        </a>
+       <a href="#equipment-list" data-page="equipment-list">
+         <span class="nav-icon" aria-hidden="true">🧰</span>
+         Equipment List
+       </a>
      </div>
     </details>
     <details class="nav-group">
@@ -204,6 +209,9 @@ li{padding:2px 0}
       </a>
       <a href="#mac-n-cheese" data-page="mac-n-cheese">
        <span class="nav-icon" aria-hidden="true">🧀</span>Macaroni & Cheese
+      </a>
+      <a href="#pumpkin-pie" data-page="pumpkin-pie">
+       <span class="nav-icon" aria-hidden="true">🥧</span>Pumpkin Pie
       </a>
      </div>
     </details>
@@ -276,20 +284,23 @@ li{padding:2px 0}
    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[character]));
  }
- function renderRecipeIndexCard({title,servings,prepTime,cookTime,equipment,ingredients,quickInstructions}){
+ function renderRecipeIndexCard({title,servings,prepTime,cookTime,coolTime,chillTime,totalTime,equipment,ingredients,quickInstructions,notes}){
   const list = (items,tag="ul") => `<${tag}>${items.map(item=>`<li>${escapeCardText(item)}</li>`).join("")}</${tag}>`;
-  return `<section class="recipe-index-card" aria-label="Quick recipe card">
+  const timing = [
+   ["Servings / yield",servings], ["Prep time",prepTime], ["Cook time",cookTime],
+   ["Cool time",coolTime], ["Chill time",chillTime], ["Total time",totalTime]
+  ].filter(([,value])=>value).map(([label,value])=>`<span>${label}: ${escapeCardText(value)}</span>`).join("");
+  return `<section class="recipe-index-card" aria-label="${escapeCardText(title)} recipe card">
    <h2>${escapeCardText(title)}</h2>
    <div class="index-meta" aria-label="Recipe timing and yield">
-    <span>Servings: ${escapeCardText(servings)}</span>
-    <span>Prep time: ${escapeCardText(prepTime)}</span>
-    <span>Cook time: ${escapeCardText(cookTime)}</span>
+    ${timing}
    </div>
    <div class="index-columns">
     <section class="index-column"><h3>Equipment</h3><div class="ruled-copy">${list(equipment)}</div></section>
     <section class="index-column"><h3>Ingredients</h3><div class="ruled-copy">${list(ingredients)}</div></section>
    </div>
-   <section class="index-brief"><h3>Quick instructions</h3><div class="ruled-copy">${list(quickInstructions,"ol")}</div></section>
+   <section class="index-brief"><h3>Directions</h3><div class="ruled-copy">${list(quickInstructions,"ol")}</div></section>
+   ${notes ? `<section class="index-brief"><h3>Recipe notes</h3><div class="ruled-copy">${notes.map(note=>`<p>${escapeCardText(note)}</p>`).join("")}</div></section>` : ""}
   </section>`;
  }
 
@@ -1198,6 +1209,125 @@ li{padding:2px 0}
       <strong>Recipe note:</strong> The ingredient quantities are based on the original recipe description. The detailed instructions, timing guidance, troubleshooting, and suggested substitutions have been expanded for practical home cooking. Stock absorption and final sauce consistency will vary with pasta shape, brand, and skillet size.
     </div>
   </section>`
+  },
+
+  "equipment-list": {
+    title: "Master Equipment List",
+    eyebrow: "Thanksgiving planning",
+    intro: "This equipment list is built around the standard American home kitchen. It includes a few appliances that are not universal, but are common enough to be practical options for many cooks. The list also calls for more pots, pans, and trays than most individual meals require, because Thanksgiving involves several dishes being prepared together.",
+    html: `
+    <section aria-label="Master equipment list">
+      <section aria-labelledby="equipment-appliances">
+        <h2 id="equipment-appliances">Appliances</h2>
+        <ul>
+          <li>Full Sized Oven</li>
+          <li>3+ Burner Stove</li>
+          <li>Microwave Oven</li>
+          <li>Crock Pot</li>
+          <li>Blender (preferably high speed)</li>
+          <li>Pressure Cooker (Stand alone or stovetop)</li>
+          <li>Electric Kettle (Optional)</li>
+        </ul>
+      </section>
+      <section aria-labelledby="equipment-cookware">
+        <h2 id="equipment-cookware">Cookware</h2>
+        <ul>
+          <li>Roasting Pan (preferably stainless steel)</li>
+          <li>2x (Half) Sheet Pan</li>
+          <li>2x Casserole Dish</li>
+          <li>2x Muffin Pan (24 spots)</li>
+          <li>Small Sauce Pan</li>
+          <li>Medium Sauce Pan</li>
+          <li>Large/Stock Pot</li>
+          <li>Pie Pan</li>
+          <li>Large Cutting Board</li>
+          <li>Relish/Serving Tray</li>
+        </ul>
+      </section>
+      <section aria-labelledby="equipment-utensils">
+        <h2 id="equipment-utensils">Utensils</h2>
+        <ul>
+          <li>Chef's Knife</li>
+          <li>Carving Knife (optional)</li>
+          <li>Paring Knife (optional)</li>
+          <li>Slotted Spoon</li>
+          <li>3x Stirring/Cooking Spoons</li>
+          <li>3x Spatulas</li>
+          <li>3x Serving Spoons</li>
+          <li>3x Ladles</li>
+          <li>Serving Fork</li>
+          <li>Small Serving Bowl</li>
+          <li>Large Serving Bowl</li>
+          <li>Pie Server/Offset Spatula</li>
+        </ul>
+      </section>
+    </section>`
+  },
+
+  "pumpkin-pie": {
+    title: "No-Bake Pumpkin Pie",
+    eyebrow: "A two-part Thanksgiving dessert",
+    intro: "A no-bake pumpkin pie built in two stages: a buttery candied-oat crust, followed by a smooth, warmly spiced pumpkin filling.",
+    html: `<div class="recipe-card-stack" aria-label="Pumpkin pie components">` + renderRecipeIndexCard({
+      title: "Candied Oat Pie Crust",
+      servings: "One 9-inch crust",
+      prepTime: "15 mins",
+      cookTime: "20 mins",
+      coolTime: "30–45 mins",
+      totalTime: "~1 hr 15 mins",
+      equipment: [
+        "9-inch pie plate (lightly greased)",
+        "Heavy-bottomed saucepan",
+        "Nonstick or stainless-steel skillet",
+        "Candy thermometer",
+        "Wooden spoon or heat-resistant spatula",
+        "Measuring cups and spoons",
+        "Mixing bowl",
+        "Flat-bottomed measuring cup or glass (lightly buttered for pressing)"
+      ],
+      ingredients: [
+        "1½ cups old-fashioned rolled oats (pulsed 3–4 times in a food processor to break up large flakes, optional)",
+        "½ cup light brown sugar, packed",
+        "¼ cup granulated sugar",
+        "5½ tablespoons unsalted butter, divided (1½ tbsp for toasting oats, 4 tbsp for caramel)",
+        "1 tablespoon light corn syrup",
+        "2 tablespoons sweetened condensed milk",
+        "¼ teaspoon salt",
+        "½ teaspoon vanilla extract"
+      ],
+      quickInstructions: [
+        "Melt 1½ tablespoons butter in a skillet over medium-low heat. Add oats and stir frequently for 6 to 8 minutes, until deeply golden brown and fragrant. Transfer to a bowl.",
+        "Combine brown sugar, granulated sugar, corn syrup, and sweetened condensed milk in a heavy-bottomed saucepan. Heat gently, stirring until sugars dissolve, then bring to a steady boil. Cook undisturbed to 235°F–236°F (soft-ball stage). Remove from heat and cool undisturbed to 220°F.",
+        "Add the remaining 4 tablespoons butter, salt, and vanilla. Stir until creamy and cohesive, then immediately fold in the toasted oats until evenly coated.",
+        "Immediately transfer to the lightly greased 9-inch pie plate. With a lightly buttered flat-bottomed measuring cup or glass, press firmly and evenly across the bottom and up the sides. Cool completely for 30–45 minutes until set before filling."
+      ],
+    }) + renderRecipeIndexCard({
+      title: "No-Bake Pumpkin Pie Filling",
+      servings: "10",
+      prepTime: "10 minutes",
+      cookTime: "5 minutes (recipe overview)",
+      chillTime: "At least 3–5 hours (directions)",
+      totalTime: "2 hours 15 minutes (recipe overview)",
+      equipment: ["1 medium saucepan", "1 mixing bowl"],
+      ingredients: [
+        "0.25 oz unflavored gelatin (one envelope)",
+        "⅛ teaspoon ground nutmeg",
+        "⅛ teaspoon ground ginger",
+        "1 teaspoon ground cinnamon",
+        "½ teaspoon salt",
+        "1 can sweetened condensed milk (14 oz)",
+        "2 eggs",
+        "1 can pumpkin puree (15 oz)",
+        "1 prepared Candied Oat Pie Crust (from the first card)"
+      ],
+      quickInstructions: [
+        "In a small bowl, whisk together the spices, gelatin, and salt.",
+        "In a medium saucepan, mix together the eggs and condensed milk until blended. Stir in the dry ingredients.",
+        "Cook over medium heat, stirring, until the mixture starts to thicken (about 10–12 minutes).",
+        "Mix in the pumpkin puree until well combined and smooth. Pour into the prepared candied-oat crust and spread evenly.",
+        "Chill in the refrigerator until fully set, at least 3–5 hours."
+      ]
+    }) + `</div>`
   }
  };
  const title=document.getElementById("page-title"), eyebrow=document.getElementById("eyebrow");
@@ -1210,7 +1340,8 @@ li{padding:2px 0}
   "veggie-tray",
   "mashed-potatoes",
   "turkey-skin-bacon",
-  "mac-n-cheese"
+  "mac-n-cheese",
+  "pumpkin-pie"
  ];
  function render(){
   const requestedKey=location.hash.slice(1);
